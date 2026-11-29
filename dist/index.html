@@ -2541,33 +2541,11 @@
       color: rgba(255, 255, 255, 0.78);
     }
 
-    .hero-facts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin: 30px 0 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    .hero-facts li {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      color: rgba(255, 255, 255, 0.86);
-      padding: 7px 14px;
-      border: 1px solid rgba(255, 255, 255, 0.24);
-      border-radius: var(--radius-pill);
-      background: rgba(255, 255, 255, 0.04);
-    }
-
     @media (max-width: 520px) {
       .brand-tag { display: none; }
       .page-head { padding: 40px 0 40px; }
       .page-title { font-size: clamp(2.35rem, 11.5vw, 3rem); }
       .page-lead { font-size: 16px; margin-top: 18px; }
-      .hero-facts li { font-size: 11px; padding: 6px 11px; }
       .top-nav .btn { min-height: 38px; padding: 7px 14px; }
     }
 
@@ -3432,7 +3410,7 @@
     .dock-amount { font-size: 21px; }
     .dock-amount.is-multi { font-size: 13px; font-weight: 600; letter-spacing: 0; }
 
-    .eyebrow, .hero-facts li, .brand-tag, .section-kicker, .result-kicker,
+    .eyebrow, .brand-tag, .section-kicker, .result-kicker,
     .hero-label, .hero-split-status, .dock-label, .step-num, .tab-badge,
     .credit-type-pill, .clean-table th, .page-foot-meta, .month-cell label,
     .empty-steps li span { font-weight: 600; }
@@ -3999,12 +3977,6 @@
         <p class="eyebrow">PPh orang pribadi</p>
         <h1 class="page-title">Simulasi PPh untuk lapor <span class="title-hl">SPT Tahunan</span></h1>
         <p class="page-lead">Hitung PPh terutang setahun dari seluruh penghasilan Anda, termasuk bila punya lebih dari satu pemberi kerja atau usaha, lalu bandingkan dengan pajak yang sudah dipotong dan kredit pajak lain.</p>
-        <ul class="hero-facts no-print" aria-label="Keunggulan aplikasi">
-          <li>Multi bukti potong</li>
-          <li>Suami-istri: KK · PH · MT</li>
-          <li>Usaha &amp; kredit pajak</li>
-          <li>Data tetap di browser</li>
-        </ul>
       </div>
     </div>
   </header>
