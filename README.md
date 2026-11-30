@@ -32,19 +32,24 @@ Live demo: https://spt-op.pages.dev
    - **Kredit Pajak Luar Negeri / PPh Pasal 24 (Lampiran 2C):** Perhitungan otomatis batas maksimum KPLN per sumber/negara sesuai PMK 192/PMK.03/2018.
    - **PPh Dibayar Sendiri (Induk 10b-10d):** Angsuran PPh Pasal 25 (tahunan atau 12 bulan), Pokok Pajak STP PPh Pasal 25 (tanpa sanksi bunga/denda), dan penyesuaian pengembalian/pengurangan KPLN (Pasal 24 ayat 5).
 
-5. **Panel Hasil, Perbandingan & Ekspor**
+5. **Menu PPh Final (Pasal 4 ayat 2 & Lampiran 1770-III)**
+   - Mendukung input penghasilan bersifat final terpisah: Bunga Deposito/Tabungan/SBI (20%), Sewa Tanah/Bangunan (10%), Penjualan Saham di BEI (0,1% dari nilai transaksi bruto), Pengalihan Tanah & Bangunan (2,5%), Bunga Obligasi (10%), Dividen OP DN non-bebas PPh (10%), Jasa Konstruksi, Hadiah Undian (25%), Aset Kripto/P2P, dan Final Lainnya.
+   - Dua mode hitung pajak: otomatis berdasarkan persentase tarif (dapat disesuaikan) atau input nominal PPh langsung, serta opsi setor sendiri vs sudah dipotong pihak lain.
+   - Penghasilan final tidak masuk ke PKP Pasal 17, pajaknya tidak dikreditkan, dan tidak menggugurkan status final istri 1 pemberi kerja pada status `KK`.
+
+6. **Panel Hasil, Perbandingan & Ekspor**
    - Status akhir SPT (**Kurang Bayar PPh 29**, **Lebih Bayar PPh 28A**, atau **Nihil**) beserta kode billing (`KAP 411125 - KJS 200` dan `KAP 411128 - KJS 420`).
    - Kertas Kerja Perhitungan SPT, rincian lapisan tarif progresif UU HPP, rincian kredit pajak, estimasi angsuran PPh Pasal 25 tahun berikutnya (termasuk alternatif WP OPPT 0,75%), perbandingan skema Final 0,5% vs NPPN, dan perbandingan `KK` vs `PH/MT`.
    - Auto-save ke `localStorage`, tombol **Salin Ringkasan**, dan **Cetak PDF**.
 
-6. **Laporan Simulasi (Cetak / Simpan PDF)**
+7. **Laporan Simulasi (Cetak / Simpan PDF)**
    - Tombol **Cetak PDF** membuka pratinjau dokumen A4 terpisah, bukan mencetak tampilan halaman aplikasi.
-   - Isi laporan: kop + nomor dokumen + tanggal simulasi, banner status akhir (Kurang Bayar / Lebih Bayar / Nihil beserta kode billing), lalu bagian bernomor: **A** Identitas & Status Perpajakan, **B** Ringkasan Hasil, **C** Rincian Sumber Penghasilan (C.1 bukti potong non-final, C.2 bukti potong final, C.3 usaha & pekerjaan bebas non-final, C.4 PPh Final UMKM 0,5%, C.5 kredit pajak mandiri Lampiran 1E, C.6 kredit pajak luar negeri Lampiran 2C, C.7 PPh dibayar sendiri Induk 10b-10d), **D** Kertas Kerja Perhitungan SPT, **E** Rincian Lapisan Tarif Pasal 17, **F** Rekapitulasi Kredit Pajak, **G** Estimasi Angsuran PPh Pasal 25 tahun berikutnya (termasuk alternatif WP OPPT), **H** Lembar Penghitungan Proporsional PH/MT, **I** Perbandingan skema Final 0,5% vs NPPN, **J** Perbandingan status KK vs PH/MT, **K** Catatan, Dasar Hukum & Disclaimer.
+   - Isi laporan: kop + nomor dokumen + tanggal simulasi, banner status akhir (Kurang Bayar / Lebih Bayar / Nihil beserta kode billing), lalu bagian bernomor: **A** Identitas & Status Perpajakan, **B** Ringkasan Hasil, **C** Rincian Sumber Penghasilan (C.1 bukti potong non-final, C.2 bukti potong final, C.3 usaha & pekerjaan bebas non-final, C.4 PPh Final UMKM 0,5%, C.5 penghasilan final Pasal 4(2) & lainnya Lampiran 1770-III, C.6 kredit pajak mandiri Lampiran 1E, C.7 kredit pajak luar negeri Lampiran 2C, C.8 PPh dibayar sendiri Induk 10b-10d), **D** Kertas Kerja Perhitungan SPT, **E** Rincian Lapisan Tarif Pasal 17, **F** Rekapitulasi Kredit Pajak, **G** Estimasi Angsuran PPh Pasal 25 tahun berikutnya (termasuk alternatif WP OPPT), **H** Lembar Penghitungan Proporsional PH/MT, **I** Perbandingan skema Final 0,5% vs NPPN, **J** Perbandingan status KK vs PH/MT, **K** Catatan, Dasar Hukum & Disclaimer.
    - Paginasi dihitung dari tinggi blok nyata: tabel panjang terpotong rapi dengan header berulang dan label "(lanjutan)", dan setiap halaman memuat footer `Halaman X dari N`.
    - Mode cetak hanya mengeluarkan dokumen laporan, sehingga elemen antarmuka aplikasi (header, tombol, toast) tidak ikut tercetak.
    - Alur simpan: buka pratinjau, tekan **Cetak / Simpan PDF**, lalu pilih tujuan **Simpan sebagai PDF** di dialog cetak browser (juga berfungsi di Android/iOS).
 
-7. **Header & Footer**
+8. **Header & Footer**
    - Header: tombol **Reset isian** dan tombol dukungan **Donate** (`https://saweria.co/Hansdev`, terbuka di tab baru).
    - Footer: kanal kirim kritik, saran, masukan, atau laporan bug ke email **email@hansdev.web.id** (tautan `mailto:` dengan subjek otomatis).
    - Tombol donasi dan footer aplikasi tidak ikut tercetak karena mode cetak hanya mencetak dokumen laporan.

@@ -37,7 +37,7 @@ const stub = 'const document=new Proxy(function(){},{get:()=>document,apply:()=>
 const helpers = `
 function reset(s,d=0){
   state.status=s;state.dependents=d;state.wifeRelatedBusiness=false;state.wifeIncomeSource='auto';
-  state.bupots=[];state.businesses=[];state.taxCredits=[];state.foreignCredits=[];
+  state.bupots=[];state.businesses=[];state.taxCredits=[];state.foreignCredits=[];state.finalIncomes=[];
   state.zakatHusband=0;state.zakatWife=0;
   state.selfPaidCredits={husband:createEmptySelfPaid(),wife:createEmptySelfPaid()};
   nextId=1;
@@ -293,6 +293,28 @@ biz('husband', 'usaha', 'final', 1e9);
 biz('husband', 'usaha', 'pembukuan', 500e6, { costMode: 'biaya', costYear: 400e6 });
 const scCmp = computeSchemeComparison(evaluateScenario(), 50);
 ok('P3.3 note tetap memuat kesimpulan perbandingan + catatan Pembukuan', scCmp && scCmp.note.includes('lebih hemat') && scCmp.note.includes('Pembukuan'));
+
+// P4: Form PPh Final Pasal 4(2) & Lainnya (Lampiran 1770-III) tidak memengaruhi PKP/kredit/KK_FINAL
+reset('KK');
+bp('husband', 'BPA1', 150e6, 7e6);
+bp('wife', 'BPA1', 100e6, 2e6);
+state.finalIncomes.push({ ...createEmptyFinalIncome('husband'), incomeType: 'bunga_deposito', grossAmount: 40e6, ratePct: 20 });
+state.finalIncomes.push({ ...createEmptyFinalIncome('husband'), incomeType: 'sewa_tanah', grossAmount: 60e6, ratePct: 10 });
+state.finalIncomes.push({ ...createEmptyFinalIncome('wife'), incomeType: 'saham_bei', grossAmount: 200e6, ratePct: 0.1 });
+c = evaluateScenario();
+eq('P4 PPh Final Pasal 4(2) tidak mengubah PKP', c.pkp, 91500000);
+eq('P4 PPh Final Pasal 4(2) tidak menggugurkan KK_FINAL istri', c.mode, 'KK_FINAL');
+eq('P4 PPh Final Pasal 4(2) total DPP = 300 jt', c.otherFinalGross, 300000000);
+eq('P4 PPh Final Pasal 4(2) total pajak = 14,2 jt (8jt + 6jt + 200rb)', c.otherFinalTaxTotal, 14200000);
+eq('P4 familyTotalTax mencakup Pasal 17 + PPh istri + PPh Final 4(2)', c.familyTotalTax, c.pphTerutang + c.pphW + 14200000);
+
+// P4.2: PPh Final setor sendiri belum lunas tercatat selisih di otherFinalDiff, tetap tidak masuk PPh 29
+reset('TK');
+state.finalIncomes.push({ ...createEmptyFinalIncome('husband'), incomeType: 'pengalihan_tanah', grossAmount: 500e6, ratePct: 2.5, paidBySelf: true, taxPaid: 10e6 });
+c = evaluateScenario();
+eq('P4.2 PHTB 500 jt x 2,5% = 12,5 jt', c.otherFinalTaxTotal, 12500000);
+eq('P4.2 Kurang setor PPh Final setor sendiri = 2,5 jt', c.otherFinalDiff, 2500000);
+eq('P4.2 PPh 29 Pasal 17 tetap 0', c.diff, 0);
 
 R.forEach(r => console.log((r[3] ? 'LULUS ' : 'GAGAL ') + r[0] + '  (hasil=' + r[1] + ', harapan=' + r[2] + ')'));
 const passed = R.filter(r => r[3]).length;

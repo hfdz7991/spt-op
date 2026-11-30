@@ -1903,7 +1903,7 @@
        ========================================================================= */
     .menu-switcher {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 6px;
       background: var(--surface-muted);
       padding: 4px;
@@ -1915,18 +1915,19 @@
       border: none;
       background: transparent;
       border-radius: 9px;
-      padding: 9px 8px;
-      font-size: 13.5px;
+      padding: 9px 6px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--text-secondary);
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 5px;
       transition: all 0.15s ease;
       min-height: 42px;
       text-align: center;
       line-height: 1.25;
+      white-space: nowrap;
     }
 
     .menu-tab:hover {
@@ -2380,17 +2381,24 @@
       line-height: 1.45;
     }
 
+    @media screen and (max-width: 1120px) and (min-width: 521px) {
+      .menu-switcher {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media screen and (max-width: 520px) {
       .menu-switcher {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 4px;
       }
 
       .menu-tab {
         font-size: 12px;
-        padding: 8px 4px;
-        min-height: 52px;
-        flex-direction: column;
-        gap: 3px;
+        padding: 9px 6px;
+        min-height: 44px;
+        flex-direction: row;
+        gap: 5px;
       }
 
       .receipt-subrow {
@@ -2762,7 +2770,7 @@
       color: #fff;
     }
 
-    .menu-tab { font-size: 14px; font-weight: 500; }
+    .menu-tab { font-size: 13px; font-weight: 500; }
     .owner-tab { font-size: 14px; font-weight: 500; }
 
     .dep-segmented, .seg-group, .mode-switch {
@@ -4173,6 +4181,10 @@
               <span>Kredit Pajak</span>
               <span id="menu-badge-kredit" class="tab-badge tabular">0</span>
             </button>
+            <button type="button" id="menu-tab-final" class="menu-tab" role="tab" onclick="setActiveMenu('final')">
+              <span>PPh Final</span>
+              <span id="menu-badge-final" class="tab-badge tabular">0</span>
+            </button>
           </div>
 
           <!-- Tab Navigasi Suami / Istri (Hanya muncul saat KK, PH, atau MT) -->
@@ -4274,6 +4286,24 @@
               <div id="self-credit-box"></div>
             </div>
           </div>
+
+          <!-- PANEL MENU 4: PENGHASILAN FINAL (PASAL 4 AYAT 2 / LAMPIRAN 1770-III) -->
+          <div id="panel-final" class="hidden">
+            <div id="final-sync-summary" class="credit-summary-card"></div>
+
+            <div class="credit-section-block">
+              <div class="credit-section-head">
+                <div>
+                  <div class="credit-section-title">Penghasilan Dikenakan PPh Final (Lampiran 1770-III / Lampiran 2A)</div>
+                  <div class="credit-section-sub">Bunga deposito, sewa tanah/bangunan, penjualan saham BEI, pengalihan properti, dividen, konstruksi, &amp; final lainnya</div>
+                </div>
+              </div>
+              <div id="final-income-list" class="bupot-list"></div>
+              <button type="button" id="add-final-btn" class="add-bupot-btn" onclick="addFinalIncome()">
+                + Tambah Penghasilan Final
+              </button>
+            </div>
+          </div>
         </section>
 
       </div>
@@ -4293,7 +4323,7 @@
           </div>
           <h2 class="empty-title">Belum ada data penghasilan</h2>
           <p class="empty-desc">
-            Masukkan data Bukti Potong (eBupot Coretax), omzet Usaha &amp; Pekerjaan Bebas, atau Kredit Pajak untuk melihat simulasi SPT Tahunan OP secara otomatis.
+            Masukkan data Bukti Potong (eBupot Coretax), omzet Usaha &amp; Pekerjaan Bebas, Kredit Pajak, atau PPh Final untuk melihat simulasi SPT Tahunan OP secara otomatis.
           </p>
           <ol class="empty-steps">
             <li><span>01</span><div><strong>Pilih status</strong> TK, KK, PH, MT, atau HB beserta tanggungan.</div></li>
@@ -4337,6 +4367,9 @@
 
             <!-- 1c. Ringkasan penghasilan final dari bukti potong (BP21 Final / BPNR / BP26) -->
             <div id="final-bupot-summary" class="hidden"></div>
+
+            <!-- 1d. Ringkasan penghasilan final Pasal 4(2) & lainnya (Lampiran 1770-III) -->
+            <div id="final-other-summary" class="hidden"></div>
 
             <!-- Info Khusus Penghasilan Istri (Status KK: Final / Final Gugur) -->
             <div id="wife-status-notice" class="hidden"></div>
@@ -4436,6 +4469,13 @@
           <div class="legal-point-title">5. Pasal 24 &amp; Pasal 28 UU PPh, PMK No. 192/PMK.03/2018, PMK No. 37 Tahun 2025 &amp; PER-11/PJ/2025 (Kredit Pajak)</div>
           <div>
             Kredit pajak yang dapat mengurangi PPh Terutang meliputi <strong>PPh Pasal 21</strong> (non-final), <strong>PPh Pasal 22</strong> (non-final, misal impor, bendaharawan, emas batangan 0,25%, atau pemungutan marketplace 0,5% sesuai PMK 37/2025 bagi WP bertarif umum), <strong>PPh Pasal 23</strong> (dividen non-final, bunga, royalti, sewa harta, hadiah, jasa), <strong>PPh Pasal 24</strong> (Kredit Pajak Luar Negeri dengan batas maksimum gabungan per negara sebesar <em>(Jumlah Neto LN Negara ÷ PKP) × PPh Terutang</em>, paling tinggi sebesar PPh Terutang), <strong>PPh Pasal 26 ayat (5)</strong>, <strong>PPh DTP non-final</strong>, serta <strong>Angsuran PPh Pasal 25</strong> dan <strong>Pokok Pajak STP PPh Pasal 25</strong> (tidak termasuk sanksi bunga/denda). PPh yang bersifat final tidak dapat dikreditkan. Pengembalian/pengurangan kredit pajak luar negeri tahun sebelumnya (Pasal 24 ayat 5) menambah PPh yang harus dibayar pada tahun berjalan.
+          </div>
+        </div>
+
+        <div class="legal-point">
+          <div class="legal-point-title">6. Pasal 4 ayat (2) UU PPh &amp; Lampiran 1770-III (Penghasilan Dikenakan PPh Final)</div>
+          <div>
+            Penghasilan yang dikenakan <strong>PPh Final Pasal 4 ayat (2)</strong> (seperti bunga deposito/tabungan/SBI 20%, sewa tanah dan/atau bangunan 10%, penjualan saham di bursa efek 0,1% dari nilai transaksi bruto, pengalihan hak atas tanah/bangunan 2,5% atau 1%, bunga obligasi 10%, dividen OP DN tidak diinvestasikan 10%, jasa konstruksi, dan hadiah undian 25%) bersifat terpisah dari penghitungan tarif progresif Pasal 17. Penghasilan ini <strong>tidak digabung ke PKP</strong>, pajaknya <strong>tidak dapat dikreditkan</strong>, tidak menggugurkan status final istri 1 pemberi kerja pada skema KK, dan tetap wajib dilaporkan pada Lampiran Penghasilan Final SPT Tahunan.
           </div>
         </div>
 
@@ -4603,6 +4643,101 @@
         short: 'PPh 15',
         label: 'PPh Pasal 15 (Non-Final)',
         hint: 'Pemotongan/pemungutan PPh Pasal 15 yang bersifat tidak final sesuai ketentuan perpajakan.',
+      },
+    ];
+
+    const DEFAULT_FINAL_INCOME_KEY = 'bunga_deposito';
+
+    const FINAL_INCOME_TYPES = [
+      {
+        key: 'bunga_deposito',
+        short: 'Bunga Deposito',
+        label: 'Bunga Deposito / Tabungan / SBI / Jasa Giro (20%)',
+        defaultRate: 20,
+        dppLabel: 'Jumlah Bruto Bunga (Rp)',
+        placeholder: 'Misal: Bank ABC / BCA',
+        hint: 'PPh Final Pasal 4 ayat (2) sebesar 20% dari jumlah bruto (PP 131/2000 jo. PP 123/2015). Tidak digabung ke PKP dan tidak dikreditkan.',
+      },
+      {
+        key: 'sewa_tanah',
+        short: 'Sewa Tanah/Bangunan',
+        label: 'Sewa Tanah dan/atau Bangunan (10%)',
+        defaultRate: 10,
+        dppLabel: 'Nilai Sewa Bruto (Rp)',
+        placeholder: 'Misal: Sewa Ruko / Penyewa PT XYZ',
+        hint: 'PPh Final Pasal 4 ayat (2) sebesar 10% dari jumlah bruto nilai persewaan tanah dan/atau bangunan (PP 34/2017). Centang setor sendiri jika penyewa bukan pemotong.',
+      },
+      {
+        key: 'saham_bei',
+        short: 'Saham BEI',
+        label: 'Penjualan Saham di Bursa Efek / BEI (0,1%)',
+        defaultRate: 0.1,
+        dppLabel: 'Nilai Transaksi Penjualan Bruto (Rp)',
+        placeholder: 'Misal: Sekuritas / BEI',
+        hint: 'PPh Final Pasal 4 ayat (2) sebesar 0,1% dari nilai transaksi penjualan bruto di bursa efek (PP 14/1997), bukan dari capital gain.',
+      },
+      {
+        key: 'pengalihan_tanah',
+        short: 'Pengalihan Tanah/Bangunan',
+        label: 'Pengalihan Hak atas Tanah & Bangunan / PHTB (2,5%)',
+        defaultRate: 2.5,
+        dppLabel: 'Nilai Pengalihan Bruto (Rp)',
+        placeholder: 'Misal: Jual Rumah / Tanah',
+        hint: 'PPh Final Pasal 4 ayat (2) umumnya 2,5% dari nilai pengalihan bruto, atau 1% untuk rumah sederhana/susun sederhana (PP 34/2016).',
+      },
+      {
+        key: 'obligasi',
+        short: 'Bunga Obligasi',
+        label: 'Bunga / Diskonto Obligasi & SUN (10%)',
+        defaultRate: 10,
+        dppLabel: 'Jumlah Bruto Bunga / Diskonto (Rp)',
+        placeholder: 'Misal: KSEI / Bank Kustodian',
+        hint: 'PPh Final Pasal 4 ayat (2) sebesar 10% untuk Wajib Pajak dalam negeri atas bunga/diskonto obligasi (PP 91/2021).',
+      },
+      {
+        key: 'dividen',
+        short: 'Dividen Final',
+        label: 'Dividen OP Dalam Negeri Non-Bebas PPh (10%)',
+        defaultRate: 10,
+        dppLabel: 'Jumlah Bruto Dividen (Rp)',
+        placeholder: 'Misal: PT Emiten / KSEI',
+        hint: 'Dividen OP dalam negeri yang tidak diinvestasikan kembali dikenai PPh Final 10% (Pasal 17 ayat 2c UU PPh). Dividen yang diinvestasikan sesuai Pasal 4(3)f UU HPP bukan objek PPh.',
+      },
+      {
+        key: 'konstruksi',
+        short: 'Jasa Konstruksi',
+        label: 'Jasa Konstruksi Final Pasal 4(2) (2,65%)',
+        defaultRate: 2.65,
+        dppLabel: 'Nilai Imbalan Jasa Bruto (Rp)',
+        placeholder: 'Misal: Pemberi Kerja Proyek',
+        hint: 'Tarif PPh Final Jasa Konstruksi berkisar 1,75%–4% tergantung kualifikasi usaha (PP 9/2022). Ubah persentase tarif bila berbeda.',
+      },
+      {
+        key: 'hadiah_undian',
+        short: 'Hadiah Undian',
+        label: 'Hadiah Undian (25%)',
+        defaultRate: 25,
+        dppLabel: 'Nilai Hadiah Bruto (Rp)',
+        placeholder: 'Misal: Penyelenggara Undian',
+        hint: 'PPh Final Pasal 4 ayat (2) sebesar 25% dari jumlah bruto nilai hadiah undian (PP 132/2000).',
+      },
+      {
+        key: 'kripto_p2p',
+        short: 'Kripto / P2P',
+        label: 'Transaksi Aset Kripto / P2P Lending (0,1%)',
+        defaultRate: 0.1,
+        dppLabel: 'Nilai Transaksi / Penghasilan Bruto (Rp)',
+        placeholder: 'Misal: Exchange / Platform',
+        hint: 'PPh Final atas transaksi aset kripto melalui exchanger terdaftar atau penghasilan final khusus lainnya. Sesuaikan tarif % bila berbeda.',
+      },
+      {
+        key: 'final_lainnya',
+        short: 'Final Lainnya',
+        label: 'Penghasilan Bersifat Final Lainnya',
+        defaultRate: 10,
+        dppLabel: 'Dasar Pengenaan Pajak / Bruto (Rp)',
+        placeholder: 'Misal: Bunga Koperasi / Lainnya',
+        hint: 'Untuk penghasilan final lain (misal bunga simpanan koperasi > Rp 240 rb/bln tarif 10%, honorarium APBN/APBD final, atau PPh Final lainnya).',
       },
     ];
 
@@ -4800,11 +4935,12 @@
       ownerTab: 'husband',     // 'husband' | 'wife'
       wifeRelatedBusiness: false,
       wifeIncomeSource: 'auto', // 'auto' | 'single' | 'multi'
-      activeMenu: 'karyawan',  // 'karyawan' | 'usaha' | 'kredit'
+      activeMenu: 'karyawan',  // 'karyawan' | 'usaha' | 'kredit' | 'final'
       bupots: [],
       businesses: [],
       taxCredits: [],
       foreignCredits: [],
+      finalIncomes: [],
       selfPaidCredits: {
         husband: createEmptySelfPaid(),
         wife: createEmptySelfPaid(),
@@ -4889,6 +5025,49 @@
         netoLn: 0,
         taxPaidLn: 0,
       };
+    }
+
+    function createEmptyFinalIncome(owner) {
+      return {
+        id: nextId++,
+        owner,
+        incomeType: DEFAULT_FINAL_INCOME_KEY,
+        description: '',
+        grossAmount: 0,
+        ratePct: 20,
+        taxMode: 'auto',      // 'auto' | 'manual'
+        taxManual: 0,
+        paidBySelf: false,
+        taxPaid: 0,
+      };
+    }
+
+    function getFinalIncomeMeta(key) {
+      return FINAL_INCOME_TYPES.find((t) => t.key === key) || FINAL_INCOME_TYPES[0];
+    }
+
+    function finalIncomeGross(f) {
+      return Math.max(0, Number(f.grossAmount) || 0);
+    }
+
+    function finalIncomeRate(f) {
+      return Math.max(0, Math.min(100, Number(f.ratePct) || 0));
+    }
+
+    function finalIncomeTax(f) {
+      if (f.taxMode === 'manual') {
+        return Math.max(0, Number(f.taxManual) || 0);
+      }
+      return Math.round(finalIncomeGross(f) * (finalIncomeRate(f) / 100));
+    }
+
+    function finalIncomePaid(f) {
+      if (!f.paidBySelf) return finalIncomeTax(f);
+      return Math.max(0, Number(f.taxPaid) || 0);
+    }
+
+    function finalIncomeIsActive(f) {
+      return finalIncomeGross(f) > 0 || finalIncomeTax(f) > 0;
     }
 
     function getCreditTaxMeta(key) {
@@ -5727,6 +5906,31 @@
       const activeForeignH = state.foreignCredits.filter((f) => f.owner === 'husband' && foreignCreditIsActive(f));
       const activeForeignW = married ? state.foreignCredits.filter((f) => f.owner === 'wife' && foreignCreditIsActive(f)) : [];
 
+      const activeFinalH = (state.finalIncomes || []).filter((f) => f.owner === 'husband' && finalIncomeIsActive(f));
+      const activeFinalW = married ? (state.finalIncomes || []).filter((f) => f.owner === 'wife' && finalIncomeIsActive(f)) : [];
+      const otherFinalRows = [...activeFinalH, ...activeFinalW].map((f) => {
+        const meta = getFinalIncomeMeta(f.incomeType);
+        const gross = finalIncomeGross(f);
+        const taxAmt = finalIncomeTax(f);
+        const paidAmt = finalIncomePaid(f);
+        return {
+          raw: f,
+          owner: f.owner,
+          meta,
+          gross,
+          ratePct: f.taxMode === 'manual' ? (gross > 0 ? (taxAmt / gross) * 100 : 0) : finalIncomeRate(f),
+          tax: taxAmt,
+          paid: paidAmt,
+          diff: taxAmt - paidAmt,
+        };
+      });
+      const otherFinalGross = otherFinalRows.reduce((s, r) => s + r.gross, 0);
+      const otherFinalTaxH = otherFinalRows.filter((r) => r.owner === 'husband').reduce((s, r) => s + r.tax, 0);
+      const otherFinalTaxW = otherFinalRows.filter((r) => r.owner === 'wife').reduce((s, r) => s + r.tax, 0);
+      const otherFinalTaxTotal = otherFinalTaxH + otherFinalTaxW;
+      const otherFinalPaidTotal = otherFinalRows.reduce((s, r) => s + r.paid, 0);
+      const otherFinalDiff = otherFinalTaxTotal - otherFinalPaidTotal;
+
       const selfH = state.selfPaidCredits.husband || createEmptySelfPaid();
       const selfW = married ? (state.selfPaidCredits.wife || createEmptySelfPaid()) : createEmptySelfPaid();
 
@@ -5744,6 +5948,7 @@
         activeCreditsW.length > 0 ||
         activeForeignH.length > 0 ||
         activeForeignW.length > 0 ||
+        otherFinalRows.length > 0 ||
         selfPaidIsActive(selfH) ||
         (married && selfPaidIsActive(selfW));
 
@@ -5779,6 +5984,9 @@
         hasFinal,
         finalTaxH, finalTaxW, finalTaxTotal,
         finalPaidH, finalPaidW, finalPaidTotal, finalDiff,
+        otherFinalRows, otherFinalGross,
+        otherFinalTaxH, otherFinalTaxW, otherFinalTaxTotal,
+        otherFinalPaidTotal, otherFinalDiff,
         bizNetoH, bizNetoW, bizCreditH, bizCreditW,
         bupotNetoH, bupotNetoW, bupotPphH, bupotPphW,
         bupotFinalRows, bupotFinalGross, bupotFinalTax, bupotFormLabel,
@@ -5822,8 +6030,8 @@
           pphTerutang: tax.totalTax,
           kredit: pphH,
           diff,
-          familyTotalTax: tax.totalTax + finalTaxTotal + bupotFinalTax,
-          familyTotalDiff: diff + finalDiff,
+          familyTotalTax: tax.totalTax + finalTaxTotal + bupotFinalTax + otherFinalTaxTotal,
+          familyTotalDiff: diff + finalDiff + otherFinalDiff,
         };
       }
 
@@ -5891,8 +6099,8 @@
             pphTerutang: tax.totalTax,
             kredit,
             diff,
-            familyTotalTax: tax.totalTax + finalTaxTotal + bupotFinalTax,
-            familyTotalDiff: diff + finalDiff,
+            familyTotalTax: tax.totalTax + finalTaxTotal + bupotFinalTax + otherFinalTaxTotal,
+            familyTotalDiff: diff + finalDiff + otherFinalDiff,
           };
         }
 
@@ -5940,8 +6148,8 @@
           pphTerutang: tax.totalTax,
           kredit,
           diff,
-          familyTotalTax: tax.totalTax + finalTaxTotal + bupotFinalTax + (wifeFinal ? src.employerPph : 0),
-          familyTotalDiff: diff + finalDiff,
+          familyTotalTax: tax.totalTax + finalTaxTotal + bupotFinalTax + otherFinalTaxTotal + (wifeFinal ? src.employerPph : 0),
+          familyTotalDiff: diff + finalDiff + otherFinalDiff,
         };
       }
 
@@ -6002,8 +6210,8 @@
         pphTerutang: tax.totalTax,
         kredit,
         diff,
-        familyTotalTax: tax.totalTax + finalTaxTotal + bupotFinalTax,
-        familyTotalDiff: diff + finalDiff,
+        familyTotalTax: tax.totalTax + finalTaxTotal + bupotFinalTax + otherFinalTaxTotal,
+        familyTotalDiff: diff + finalDiff + otherFinalDiff,
       };
     }
 
@@ -6083,6 +6291,7 @@
           businesses: state.businesses,
           taxCredits: state.taxCredits,
           foreignCredits: state.foreignCredits,
+          finalIncomes: state.finalIncomes,
           selfPaidCredits: state.selfPaidCredits,
         }));
       } catch (_) { /* localStorage penuh / diblokir: abaikan */ }
@@ -6123,7 +6332,7 @@
         state.ownerTab = parsed.ownerTab === 'wife' ? 'wife' : 'husband';
         state.wifeRelatedBusiness = !!parsed.wifeRelatedBusiness;
         state.wifeIncomeSource = ['auto', 'single', 'multi'].includes(parsed.wifeIncomeSource) ? parsed.wifeIncomeSource : 'auto';
-        state.activeMenu = ['karyawan', 'usaha', 'kredit'].includes(parsed.activeMenu) ? parsed.activeMenu : 'karyawan';
+        state.activeMenu = ['karyawan', 'usaha', 'kredit', 'final'].includes(parsed.activeMenu) ? parsed.activeMenu : 'karyawan';
 
         const bupots = Array.isArray(parsed.bupots) ? parsed.bupots : [];
         state.bupots = bupots.map((b) => {
@@ -6156,6 +6365,22 @@
           id: nextId++,
         }));
 
+        const finals = Array.isArray(parsed.finalIncomes) ? parsed.finalIncomes : [];
+        state.finalIncomes = finals.map((f) => {
+          const fresh = createEmptyFinalIncome(f.owner === 'wife' ? 'wife' : 'husband');
+          const merged = { ...fresh, ...f, id: nextId++ };
+          if (!FINAL_INCOME_TYPES.some((t) => t.key === merged.incomeType)) {
+            merged.incomeType = DEFAULT_FINAL_INCOME_KEY;
+          }
+          merged.taxMode = merged.taxMode === 'manual' ? 'manual' : 'auto';
+          merged.grossAmount = Math.max(0, Number(merged.grossAmount) || 0);
+          merged.ratePct = Math.max(0, Math.min(100, Number(merged.ratePct) ?? getFinalIncomeMeta(merged.incomeType).defaultRate));
+          merged.taxManual = Math.max(0, Number(merged.taxManual) || 0);
+          merged.paidBySelf = !!merged.paidBySelf;
+          merged.taxPaid = Math.max(0, Number(merged.taxPaid) || 0);
+          return merged;
+        });
+
         const sp = parsed.selfPaidCredits && typeof parsed.selfPaidCredits === 'object' ? parsed.selfPaidCredits : {};
         state.selfPaidCredits = {
           husband: normalizeSelfPaid(sp.husband),
@@ -6184,6 +6409,7 @@
       state.businesses = [];
       state.taxCredits = [];
       state.foreignCredits = [];
+      state.finalIncomes = [];
       state.selfPaidCredits = {
         husband: createEmptySelfPaid(),
         wife: createEmptySelfPaid(),
@@ -6212,11 +6438,12 @@
     }
 
     function setActiveMenu(menu) {
-      state.activeMenu = ['karyawan', 'usaha', 'kredit'].includes(menu) ? menu : 'karyawan';
+      state.activeMenu = ['karyawan', 'usaha', 'kredit', 'final'].includes(menu) ? menu : 'karyawan';
       renderMenu();
       renderBupotSection();
       renderBizSection();
       renderCreditSection();
+      renderFinalSection();
       renderResults();
       persistSoon();
     }
@@ -6378,6 +6605,7 @@
       renderBupotSection();
       renderBizSection();
       renderCreditSection();
+      renderFinalSection();
       persistSoon();
     }
 
@@ -6552,6 +6780,88 @@
       renderMenu();
       renderResults();
       persistSoon();
+    }
+
+    // ---- Handler Menu Penghasilan Final (Pasal 4 ayat 2 / Lampiran 1770-III) ----
+    function addFinalIncome() {
+      const owner = isMarried() ? state.ownerTab : 'husband';
+      state.finalIncomes.push(createEmptyFinalIncome(owner));
+      state.activeMenu = 'final';
+      renderMenu();
+      renderFinalSection();
+      renderResults();
+      persistSoon();
+    }
+
+    function getFinalIncome(id) {
+      return state.finalIncomes.find((f) => f.id === id);
+    }
+
+    function removeOrClearFinalIncome(id) {
+      const target = getFinalIncome(id);
+      if (!target) return;
+      const ownerCards = state.finalIncomes.filter((f) => f.owner === target.owner);
+      if (ownerCards.length > 1) {
+        state.finalIncomes = state.finalIncomes.filter((f) => f.id !== id);
+      } else {
+        const fresh = createEmptyFinalIncome(target.owner);
+        fresh.id = target.id;
+        const idx = state.finalIncomes.indexOf(target);
+        state.finalIncomes[idx] = fresh;
+      }
+      renderMenu();
+      renderFinalSection();
+      renderResults();
+      persistSoon();
+    }
+
+    function setFinalField(id, field, value) {
+      const f = getFinalIncome(id);
+      if (!f) return;
+      f[field] = value;
+      if (field === 'incomeType') {
+        f.ratePct = getFinalIncomeMeta(value).defaultRate;
+      }
+      if (field === 'paidBySelf' && !value) {
+        f.taxPaid = 0;
+      }
+      renderMenu();
+      renderFinalSection();
+      renderResults();
+      persistSoon();
+    }
+
+    function setFinalText(id, field, value) {
+      const f = getFinalIncome(id);
+      if (f) f[field] = value;
+      persistSoon();
+    }
+
+    function setFinalMoney(id, field, el) {
+      const f = getFinalIncome(id);
+      if (!f) return;
+      f[field] = applyCurrencyMask(el);
+      refreshFinalPreview(f);
+      renderMenu();
+      renderResults();
+      persistSoon();
+    }
+
+    function setFinalRate(id, el) {
+      const f = getFinalIncome(id);
+      if (!f) return;
+      const raw = String(el.value || '').replace(',', '.').replace(/[^0-9.]/g, '');
+      const num = parseFloat(raw);
+      f.ratePct = Number.isFinite(num) ? Math.min(100, Math.max(0, num)) : 0;
+      refreshFinalPreview(f);
+      renderMenu();
+      renderResults();
+      persistSoon();
+    }
+
+    function refreshFinalPreview(f) {
+      const el = document.getElementById(`final-preview-${f.id}`);
+      if (el) el.innerHTML = buildFinalIncomePreviewHtml(f);
     }
 
     function toggleWifeBusiness(checked) {
@@ -6843,6 +7153,7 @@
       renderBupotSection();
       renderBizSection();
       renderCreditSection();
+      renderFinalSection();
       renderProfileUI();
       renderResults();
     }
@@ -6882,7 +7193,8 @@
         const bupotCount = state.bupots.filter((b) => b.owner === owner && computeBupot(b).isActive).length;
         const bizCount = state.businesses.filter((b) => b.owner === owner && businessIsActive(b)).length;
         const creditCount = countStandaloneCreditsForOwner(owner);
-        return bupotCount + bizCount + creditCount;
+        const finalCount = (state.finalIncomes || []).filter((f) => f.owner === owner && finalIncomeIsActive(f)).length;
+        return bupotCount + bizCount + creditCount + finalCount;
       };
       document.getElementById('tab-badge-husband').textContent = countOwner('husband');
       document.getElementById('tab-badge-wife').textContent = countOwner('wife');
@@ -6893,22 +7205,27 @@
       const isKaryawan = menu === 'karyawan';
       const isUsaha = menu === 'usaha';
       const isKredit = menu === 'kredit';
+      const isFinal = menu === 'final';
 
       document.getElementById('menu-tab-karyawan').classList.toggle('active', isKaryawan);
       document.getElementById('menu-tab-usaha').classList.toggle('active', isUsaha);
       document.getElementById('menu-tab-kredit').classList.toggle('active', isKredit);
+      document.getElementById('menu-tab-final').classList.toggle('active', isFinal);
       document.getElementById('panel-karyawan').classList.toggle('hidden', !isKaryawan);
       document.getElementById('panel-usaha').classList.toggle('hidden', !isUsaha);
       document.getElementById('panel-kredit').classList.toggle('hidden', !isKredit);
+      document.getElementById('panel-final').classList.toggle('hidden', !isFinal);
 
       const married = isMarried();
       const karyawanCount = state.bupots.filter((b) => computeBupot(b).isActive && (married || b.owner !== 'wife')).length;
       const usahaCount = state.businesses.filter((b) => businessIsActive(b) && (married || b.owner !== 'wife')).length;
       const kreditCount = countStandaloneCreditsForOwner('husband') + (married ? countStandaloneCreditsForOwner('wife') : 0);
+      const finalCount = (state.finalIncomes || []).filter((f) => finalIncomeIsActive(f) && (married || f.owner !== 'wife')).length;
 
       document.getElementById('menu-badge-karyawan').textContent = karyawanCount;
       document.getElementById('menu-badge-usaha').textContent = usahaCount;
       document.getElementById('menu-badge-kredit').textContent = kreditCount;
+      document.getElementById('menu-badge-final').textContent = finalCount;
 
       const ownerTabs = document.getElementById('owner-tabs');
       ownerTabs.classList.toggle('hidden', !married);
@@ -8115,6 +8432,257 @@
       `;
     }
 
+    // ---- Render Menu 4: Penghasilan Final (Pasal 4 ayat 2 / Lampiran 1770-III) ----
+    function renderFinalSection(calcOverride) {
+      const calc = calcOverride || evaluateScenario();
+      renderFinalSyncSummary(calc);
+      renderFinalIncomeList();
+    }
+
+    function renderFinalSyncSummary(calcOverride) {
+      const el = document.getElementById('final-sync-summary');
+      if (!el) return;
+      const calc = calcOverride || evaluateScenario();
+      const married = isMarried();
+      const activeOwner = married ? state.ownerTab : 'husband';
+      const ownerLabel = married ? (activeOwner === 'wife' ? 'Istri' : 'Suami') : 'Wajib Pajak';
+
+      const ownerOtherTax = activeOwner === 'wife' ? calc.otherFinalTaxW : calc.otherFinalTaxH;
+      const ownerUmkmTax = activeOwner === 'wife' ? calc.finalTaxW : calc.finalTaxH;
+      const ownerBupotFinalTax = (calc.bupotFinalRows || [])
+        .filter((r) => r.raw.owner === activeOwner)
+        .reduce((s, r) => s + r.pphFinal, 0);
+      const ownerTotalFinal = ownerOtherTax + ownerUmkmTax + ownerBupotFinalTax;
+      const familyTotalFinal = calc.otherFinalTaxTotal + calc.finalTaxTotal + calc.bupotFinalTax;
+
+      el.innerHTML = `
+        <div class="credit-summary-head">
+          <span class="credit-summary-title">Ringkasan PPh Final (${ownerLabel})</span>
+          <span class="credit-summary-total tabular">${formatRp(ownerTotalFinal)}</span>
+        </div>
+        <div class="credit-summary-rows tabular">
+          <div class="credit-summary-row">
+            <span>Pasal 4(2) &amp; Final Lainnya (Menu Ini)</span>
+            <strong>${formatRp(ownerOtherTax)}</strong>
+          </div>
+          ${ownerUmkmTax > 0 ? `
+            <div class="credit-summary-row">
+              <span>PPh Final UMKM 0,5% (Menu Usaha)</span>
+              <strong>${formatRp(ownerUmkmTax)}</strong>
+            </div>
+          ` : ''}
+          ${ownerBupotFinalTax > 0 ? `
+            <div class="credit-summary-row">
+              <span>BP21 Final / BPNR / BP26 (Menu Bukti Potong)</span>
+              <strong>${formatRp(ownerBupotFinalTax)}</strong>
+            </div>
+          ` : ''}
+          ${married ? `
+            <div class="credit-summary-row" style="padding-top: 4px; border-top: 1px dashed rgba(36, 71, 214, 0.22);">
+              <span>Total PPh Final Suami + Istri (Lampiran 1770-III)</span>
+              <strong>${formatRp(familyTotalFinal)}</strong>
+            </div>
+          ` : ''}
+        </div>
+        <div class="field-hint" style="margin-top: 8px; color: var(--text-secondary);">
+          Penghasilan final <strong>tidak digabung</strong> ke PKP Pasal 17, pajaknya <strong>tidak dikreditkan</strong>, dan tidak menggugurkan status final istri 1 pemberi kerja pada skema KK.
+        </div>
+      `;
+    }
+
+    function buildFinalIncomePreviewHtml(f) {
+      const meta = getFinalIncomeMeta(f.incomeType);
+      if (!finalIncomeIsActive(f)) {
+        return meta.hint;
+      }
+      const gross = finalIncomeGross(f);
+      const tax = finalIncomeTax(f);
+      const paid = finalIncomePaid(f);
+      const diff = tax - paid;
+      const effectivePct = f.taxMode === 'manual'
+        ? (gross > 0 ? ((tax / gross) * 100).toFixed(2).replace(/\.00$/, '').replace('.', ',') : '0')
+        : String(finalIncomeRate(f)).replace('.', ',');
+
+      const parts = [
+        `Jenis: <strong>${meta.short}</strong>`,
+        `DPP/Bruto: <strong>${formatRp(gross)}</strong>`,
+        `Tarif: <strong>${effectivePct}%</strong>`,
+        `PPh Final: <strong>${formatRp(tax)}</strong>`,
+      ];
+      if (f.paidBySelf) {
+        const st = diff > 0 ? `Kurang Setor ${formatRp(diff)}` : (diff < 0 ? `Lebih Setor ${formatRp(Math.abs(diff))}` : 'Lunas Disetor');
+        parts.push(`Status: <strong>${st}</strong>`);
+      } else {
+        parts.push('Sudah dipotong pihak lain');
+      }
+      return parts.join(' · ');
+    }
+
+    function renderFinalIncomeList() {
+      const container = document.getElementById('final-income-list');
+      if (!container) return;
+      const married = isMarried();
+      const activeOwner = married ? state.ownerTab : 'husband';
+      const list = (state.finalIncomes || []).filter((f) => f.owner === activeOwner);
+
+      const addBtn = document.getElementById('add-final-btn');
+      if (addBtn) {
+        addBtn.textContent = married
+          ? `+ Tambah Penghasilan Final ${activeOwner === 'wife' ? 'Istri' : 'Suami'}`
+          : '+ Tambah Penghasilan Final';
+      }
+
+      if (list.length === 0) {
+        container.innerHTML = `
+          <div class="empty-bupot">
+            Belum ada penghasilan final Pasal 4(2) / lainnya (seperti bunga deposito, sewa ruko/rumah, penjualan saham BEI, pengalihan properti, atau dividen). Klik tombol di bawah jika ada.
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = list.map((f, idx) => {
+        const showDelete = list.length > 1;
+        const meta = getFinalIncomeMeta(f.incomeType);
+        const isManual = f.taxMode === 'manual';
+
+        return `
+          <div class="bupot-card">
+            <div class="bupot-head">
+              <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+                <span class="bupot-title">Penghasilan Final #${idx + 1}</span>
+                <span class="credit-type-pill">${meta.short}</span>
+              </div>
+              <div class="bupot-head-right">
+                <button
+                  type="button"
+                  class="card-action-btn ${showDelete ? '' : 'clear-btn'}"
+                  onclick="removeOrClearFinalIncome(${f.id})"
+                >
+                  ${showDelete ? 'Hapus' : 'Bersihkan'}
+                </button>
+              </div>
+            </div>
+
+            <div class="form-stack">
+              <div>
+                <label class="field-label" for="fintype-${f.id}">Jenis Penghasilan Final (Lampiran 1770-III Bagian A)</label>
+                <select id="fintype-${f.id}" class="select-input" onchange="setFinalField(${f.id}, 'incomeType', this.value)">
+                  ${FINAL_INCOME_TYPES.map((t) => `
+                    <option value="${t.key}" ${f.incomeType === t.key ? 'selected' : ''}>${t.label}</option>
+                  `).join('')}
+                </select>
+              </div>
+
+              <div>
+                <label class="field-label" for="findesc-${f.id}">Keterangan / Pemotong / Sumber (opsional)</label>
+                <input
+                  id="findesc-${f.id}"
+                  type="text"
+                  autocomplete="off"
+                  class="text-input"
+                  value="${escapeHtml(f.description)}"
+                  placeholder="${escapeHtml(meta.placeholder)}"
+                  oninput="setFinalText(${f.id}, 'description', this.value)"
+                />
+              </div>
+
+              <div>
+                <div class="sub-header-row">
+                  <label class="field-label" for="fingross-${f.id}">${meta.dppLabel}</label>
+                  <div class="seg-group seg-2" style="max-width: 240px;" role="group">
+                    <button type="button" class="seg-btn ${!isManual ? 'active' : ''}" onclick="setFinalField(${f.id}, 'taxMode', 'auto')">Hitung Tarif %</button>
+                    <button type="button" class="seg-btn ${isManual ? 'active' : ''}" onclick="setFinalField(${f.id}, 'taxMode', 'manual')">Input PPh</button>
+                  </div>
+                </div>
+
+                <div class="input-grid-2">
+                  <div>
+                    <div class="input-wrap">
+                      <span class="input-prefix">Rp</span>
+                      <input
+                        id="fingross-${f.id}"
+                        type="text"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        class="text-input has-prefix tabular"
+                        value="${formatInputVal(f.grossAmount)}"
+                        placeholder="0"
+                        oninput="setFinalMoney(${f.id}, 'grossAmount', this)"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    ${!isManual ? `
+                      <div class="input-wrap">
+                        <input
+                          id="finrate-${f.id}"
+                          type="text"
+                          inputmode="decimal"
+                          autocomplete="off"
+                          class="text-input has-suffix tabular"
+                          value="${String(f.ratePct ?? meta.defaultRate).replace('.', ',')}"
+                          placeholder="0"
+                          oninput="setFinalRate(${f.id}, this)"
+                        />
+                        <span class="input-suffix">%</span>
+                      </div>
+                    ` : `
+                      <div class="input-wrap">
+                        <span class="input-prefix">Rp</span>
+                        <input
+                          id="finmanual-${f.id}"
+                          type="text"
+                          inputmode="numeric"
+                          autocomplete="off"
+                          class="text-input has-prefix tabular"
+                          value="${formatInputVal(f.taxManual)}"
+                          placeholder="Nominal PPh Final"
+                          oninput="setFinalMoney(${f.id}, 'taxManual', this)"
+                        />
+                      </div>
+                    `}
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label class="wife-checkbox-wrap" style="margin-top: 0; padding: 9px 11px;">
+                  <input type="checkbox" ${f.paidBySelf ? 'checked' : ''} onchange="setFinalField(${f.id}, 'paidBySelf', this.checked)" />
+                  <span class="wife-checkbox-text">
+                    Disetor sendiri (bukan dipotong/dipungut oleh bank, sekuritas, atau penyewa badan)
+                  </span>
+                </label>
+                ${f.paidBySelf ? `
+                  <div style="margin-top: 8px;">
+                    <label class="field-label" for="finpaid-${f.id}">PPh Final Telah Disetor Sendiri (Rp)</label>
+                    <div class="input-wrap">
+                      <span class="input-prefix">Rp</span>
+                      <input
+                        id="finpaid-${f.id}"
+                        type="text"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        class="text-input has-prefix tabular"
+                        value="${formatInputVal(f.taxPaid)}"
+                        placeholder="0"
+                        oninput="setFinalMoney(${f.id}, 'taxPaid', this)"
+                      />
+                    </div>
+                    <div class="field-hint">Isi sesuai SSP/kode billing yang sudah disetor (misal PHTB atau sewa ke penyewa orang pribadi).</div>
+                  </div>
+                ` : ''}
+              </div>
+
+              <div id="final-preview-${f.id}" class="bruto-preview tabular">
+                ${buildFinalIncomePreviewHtml(f)}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
     // =========================================================================
     // 7. RENDER PANEL HASIL (KANAN)
     // =========================================================================
@@ -8148,6 +8716,7 @@
       lastCalc = calc;
 
       renderCreditSyncSummary(calc);
+      renderFinalSyncSummary(calc);
       refreshAllForeignPreviews(calc);
 
       const emptyCard = document.getElementById('empty-state-card');
@@ -8166,6 +8735,7 @@
       renderHeroResult(calc);
       renderFinalUmkmSummary(calc);
       renderFinalBupotSummary(calc);
+      renderFinalOtherSummary(calc);
       renderWifeNotice(calc);
       renderTerSupersededNotice(calc);
       renderReceipt(calc);
@@ -8393,6 +8963,50 @@
         ${rows.length > 1 ? `<div class="final-strip-meta">${detail}</div>` : ''}
         <div class="final-strip-meta">
           <span>Bersifat <strong>FINAL</strong>: tidak digabung ke PKP Pasal 17, <strong>tidak dapat dikreditkan</strong>, dan sudah dipotong pihak lain sehingga tidak menimbulkan kurang bayar.</span>
+        </div>
+      `;
+    }
+
+    /**
+     * Ringkasan penghasilan FINAL Pasal 4 ayat (2) & lainnya (Lampiran 1770-III / Lampiran 2A).
+     */
+    function renderFinalOtherSummary(calc) {
+      const el = document.getElementById('final-other-summary');
+      if (!el) return;
+
+      const rows = calc.otherFinalRows || [];
+      if (rows.length === 0) {
+        el.className = 'hidden';
+        el.innerHTML = '';
+        return;
+      }
+
+      const hasSelf = rows.some((r) => r.raw.paidBySelf);
+      const hasDue = calc.otherFinalDiff > 0;
+      const statusText = calc.otherFinalDiff > 0
+        ? `Kurang Setor ${formatRp(calc.otherFinalDiff)}`
+        : (calc.otherFinalDiff < 0 ? `Lebih Setor ${formatRp(Math.abs(calc.otherFinalDiff))}` : 'Lunas');
+
+      const detail = rows.map((r) => {
+        const rateStr = r.ratePct.toFixed(2).replace(/\.?0+$/, '').replace('.', ',');
+        const label = r.raw.description ? `${r.meta.short} (${escapeHtml(r.raw.description)})` : r.meta.short;
+        return `<div>${label}${r.owner === 'wife' ? ' (Istri)' : ''} · DPP ${formatRp(r.gross)} · ${rateStr}% · PPh Final ${formatRp(r.tax)}</div>`;
+      }).join('');
+
+      el.className = `final-strip ${hasDue ? 'has-due' : ''}`;
+      el.innerHTML = `
+        <div class="final-strip-head">
+          <span class="final-strip-title">PPh Final Pasal 4(2) &amp; Lainnya (Lampiran 1770-III)</span>
+          <span class="final-strip-amount tabular">${formatRp(calc.otherFinalTaxTotal)}</span>
+        </div>
+        <div class="final-strip-meta tabular">
+          <span>Total DPP / Bruto: <strong>${formatRp(calc.otherFinalGross)}</strong></span>
+          <span>Total PPh Final: <strong>${formatRp(calc.otherFinalTaxTotal)}</strong></span>
+          ${hasSelf ? `<span>Telah Disetor / Dipotong: <strong>${formatRp(calc.otherFinalPaidTotal)}</strong></span><span>Status: <strong>${statusText}</strong></span>` : ''}
+        </div>
+        <div class="final-strip-meta">${detail}</div>
+        <div class="final-strip-meta">
+          <span>Bersifat <strong>FINAL</strong>: tidak digabung ke PKP Pasal 17, <strong>tidak dapat dikreditkan</strong>, dan tidak memengaruhi PPh Pasal 29.</span>
         </div>
       `;
     }
@@ -9030,6 +9644,13 @@
                 <td data-label="Opsi PH / MT">${formatRp(simPH.bupotFinalTax)}</td>
               </tr>
             ` : ''}
+            ${(simKK.otherFinalTaxTotal > 0 || simPH.otherFinalTaxTotal > 0) ? `
+              <tr>
+                <td>PPh Final Pasal 4(2) &amp; Lainnya</td>
+                <td data-label="Opsi KK (Gabung)">${formatRp(simKK.otherFinalTaxTotal)}</td>
+                <td data-label="Opsi PH / MT">${formatRp(simPH.otherFinalTaxTotal)}</td>
+              </tr>
+            ` : ''}
             <tr>
               <td>Total Pajak Keluarga</td>
               <td data-label="Opsi KK (Gabung)"><strong>${formatRp(simKK.familyTotalTax)}</strong></td>
@@ -9072,6 +9693,10 @@
 
       if (c.bupotFinalTax > 0 || c.bupotFinalGross > 0) {
         lines.push(`PPh Final Dipotong Pihak Lain (BP21 Final/BPNR/BP26, final, tidak dikreditkan): ${formatRp(c.bupotFinalTax)} | Bruto: ${formatRp(c.bupotFinalGross)}`);
+      }
+
+      if (c.otherFinalTaxTotal > 0 || c.otherFinalGross > 0) {
+        lines.push(`PPh Final Pasal 4(2) & Lainnya (Lampiran 1770-III, final, tidak dikreditkan): ${formatRp(c.otherFinalTaxTotal)} | DPP/Bruto: ${formatRp(c.otherFinalGross)}`);
       }
 
       const d = c.creditDetailTotal;
@@ -9448,6 +10073,7 @@
         ['Mode perhitungan', REPORT_MODE_LABEL[calc.mode] || calc.mode],
         ['Skema penghasilan usaha / pekerjaan bebas', schemeLabels.length ? schemeLabels.join(', ') : 'Tidak ada'],
         ['Bukti potong aktif', `${bupotNonFinal.length} non-final, ${bupotFinalRows.length} final`],
+        ['Penghasilan final Pasal 4(2) & lainnya', `${(calc.otherFinalRows || []).length} sumber (Lampiran 1770-III)`],
         ['Kredit pajak mandiri & luar negeri', `${calc.activeCreditsH.length + calc.activeCreditsW.length} kartu Lampiran 1E, ${calc.activeForeignH.length + calc.activeForeignW.length} sumber Lampiran 2C`],
       ];
       blocks.push({
@@ -9600,6 +10226,38 @@
         });
       }
 
+      const otherFinalRows = calc.otherFinalRows || [];
+      if (otherFinalRows.length > 0) {
+        const rowsC5Final = otherFinalRows.map((r) => {
+          const rateStr = `${r.ratePct.toFixed(2).replace(/\.?0+$/, '').replace('.', ',')}%`;
+          return {
+            cells: [
+              reportEscape(r.meta.short),
+              reportEscape(r.raw.description || '-'),
+              reportOwnerLabel(r.owner),
+              formatRp(r.gross),
+              rateStr,
+              formatRp(r.tax),
+            ],
+          };
+        });
+        rowsC5Final.push({
+          cells: ['Total', '', '', formatRp(calc.otherFinalGross), '', formatRp(calc.otherFinalTaxTotal)],
+          cls: 'rp-total',
+        });
+        const finalOtherNote = calc.otherFinalDiff > 0
+          ? ` Terdapat kurang setor sebesar ${formatRp(calc.otherFinalDiff)} atas pos yang disetor sendiri.`
+          : '';
+        blocks.push({
+          kind: 'table',
+          title: 'C.5 Penghasilan Dikenakan PPh Final Pasal 4(2) & Lainnya (Lampiran 1770-III)',
+          head: ['Jenis', 'Keterangan / Sumber', 'Pemilik', 'DPP / Bruto', 'Tarif', 'PPh Final'],
+          num: [3, 4, 5],
+          rows: rowsC5Final,
+          note: `<div class="rp-note">Penghasilan bersifat final (Pasal 4 ayat 2 UU PPh): tidak digabung ke PKP Pasal 17, pajaknya tidak dapat dikreditkan, dan tidak memengaruhi penghitungan PPh Pasal 29.${finalOtherNote}</div>`,
+        });
+      }
+
       const creditCards = [...calc.activeCreditsH, ...calc.activeCreditsW];
       if (creditCards.length > 0) {
         const rowsC5 = creditCards.map((c) => {
@@ -9621,7 +10279,7 @@
         });
         blocks.push({
           kind: 'table',
-          title: 'C.5 Kredit Pajak Mandiri (Lampiran 1E)',
+          title: 'C.6 Kredit Pajak Mandiri (Lampiran 1E)',
           head: ['Jenis', 'Pemotong / Pemungut', 'Nomor Bukti', 'Bruto / DPP', 'Pemilik', 'Kredit'],
           num: [3, 5],
           rows: rowsC5,
@@ -9646,7 +10304,7 @@
         });
         blocks.push({
           kind: 'table',
-          title: 'C.6 Kredit Pajak Luar Negeri (Lampiran 2C)',
+          title: 'C.7 Kredit Pajak Luar Negeri (Lampiran 2C)',
           head: ['Negara', 'Jenis Penghasilan', 'Neto LN', 'Pajak Dibayar LN', 'Batas Maks. Negara', 'Diakui'],
           num: [2, 3, 4, 5],
           rows: rowsC6,
@@ -9662,7 +10320,7 @@
       if (selfCreditRows.length > 0) {
         blocks.push({
           kind: 'table',
-          title: 'C.7 PPh Dibayar Sendiri & Penyesuaian Kredit',
+          title: 'C.8 PPh Dibayar Sendiri & Penyesuaian Kredit',
           cls: 'rp-kv',
           head: null,
           num: [],
@@ -9863,6 +10521,9 @@
         }
         if (statusCmp.simKK.bupotFinalTax > 0 || statusCmp.simPH.bupotFinalTax > 0) {
           rowsJ.push({ cells: ['PPh Final Bukti Potong (BP21 Final/BP26)', formatRp(statusCmp.simKK.bupotFinalTax), formatRp(statusCmp.simPH.bupotFinalTax)] });
+        }
+        if (statusCmp.simKK.otherFinalTaxTotal > 0 || statusCmp.simPH.otherFinalTaxTotal > 0) {
+          rowsJ.push({ cells: ['PPh Final Pasal 4(2) & Lainnya', formatRp(statusCmp.simKK.otherFinalTaxTotal), formatRp(statusCmp.simPH.otherFinalTaxTotal)] });
         }
         rowsJ.push({ cells: ['Total pajak keluarga', `<strong>${formatRp(statusCmp.simKK.familyTotalTax)}</strong>`, `<strong>${formatRp(statusCmp.simPH.familyTotalTax)}</strong>`], cls: 'rp-total' });
         const fmtSigned = (x) => (x > 0 ? `KB ${formatRp(x)}` : (x < 0 ? `LB ${formatRp(Math.abs(x))}` : 'Nihil'));
