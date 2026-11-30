@@ -14,7 +14,9 @@ Live demo: https://spt-op.pages.dev
 2. **Menu Bukti Potong (Multi Bupot, jenis sesuai eBupot Coretax)**
    - Mendukung banyak bukti potong untuk Suami dan Istri.
    - **Pilihan Jenis Bukti Potong per kartu mengikuti daftar submenu eBupot Coretax DJP** (coretaxpedia "jenis-jenis bukti potong"): `BPPU` (bukti potong pajak unifikasi PPh 22/23/15), `BPNR` (bukti potong non residen), `Penyetoran Sendiri`, `Pemotongan Secara Digunggung`, `BP21` tidak final (bukan pegawai/pegawai tidak tetap/tenaga ahli), `BP21` final (pesangon/manfaat pensiun/THT-TJHT), `BP26` (PPh Pasal 26 bagi WP luar negeri), `BPA1` (masa Desember/terakhir A1), `BPA2` (masa Desember/terakhir A2), `TER` (pemotongan bulanan pegawai tetap dengan TER), dan `Unggah Dokumen` yang dipersamakan dengan bukti pemotongan/pemungutan.
-   - Dua mode input: **Input Langsung** (neto & PPh) dan **Dari Nilai Bruto** (otomatis menghitung Biaya Jabatan 5% maks. Rp 500 rb/bulan untuk BPA1/BPA2/TER, DPP 50% × bruto untuk BP21 tidak final, tarif PP 68/2009 untuk BP21 final, atau tarif PPh 26 20% untuk BPNR/BP26).
+   - Dua mode input: **Input Langsung** (neto & PPh) dan **Dari Gaji Bruto** (otomatis menghitung Biaya Jabatan 5% maks. Rp 500 rb/bulan serta pengurang iuran pensiun/JHT/JP untuk BPA1/BPA2/TER, DPP 50% × bruto untuk BP21 tidak final, tarif PP 68/2009 untuk BP21 final, atau tarif PPh 26 20% untuk BPNR/BP26).
+   - Mencegah penghitungan ganda apabila kartu bulanan `TER` dan kartu tahunan `BPA1`/`BPA2` dari pemberi kerja yang sama diisi bersamaan.
+   - Pilihan eksplisit sumber penghasilan istri pada tab Istri status `KK` (otomatis, 1 pemberi kerja saja, atau lebih dari 1 pemberi kerja/usaha) disertai deteksi bentrok data.
    - Perlakuan per jenis: penghasilan tidak final (BPA1/BPA2/TER/BP21 non-final/BPPU/Digunggung/Unggah Dokumen/Penyetoran Sendiri) digabung ke neto SPT dan PPh-nya dikreditkan (Penyetoran Sendiri hanya menambah kredit, tanpa menambah neto); **BP21 final, BPNR, dan BP26 bersifat final**, tidak digabung ke PKP Pasal 17, tidak dikreditkan, dan dilaporkan pada kartu ringkasan Lampiran Penghasilan Final.
    - Kunci jenis lama (`1721-A1/A2/VI/VII`) tetap terbaca lewat migrasi otomatis saat memuat data tersimpan.
 
@@ -52,8 +54,16 @@ Live demo: https://spt-op.pages.dev
 spt-op/
 ├── dist/
 │   └── index.html    # Aplikasi lengkap (HTML, CSS, dan JS dalam 1 file)
+├── tests/
+│   └── regression.js # Skrip uji regresi mesin hitung (Node.js)
 ├── .gitignore
 └── README.md
+```
+
+## Uji Regresi Mesin Hitung
+
+```bash
+node tests/regression.js
 ```
 
 ## Menjalankan Secara Lokal

@@ -881,6 +881,68 @@
       line-height: 1.45;
     }
 
+    .wife-source-card {
+      margin-top: 14px;
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: var(--surface-soft);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .wife-source-title {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .wife-source-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .wife-source-option {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: #fff;
+      border: 1px solid var(--border);
+      cursor: pointer;
+      user-select: none;
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text-secondary);
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .wife-source-option.active {
+      border-color: var(--accent);
+      background: rgba(36, 71, 214, 0.04);
+      color: var(--ink);
+    }
+
+    .wife-source-option input {
+      margin-top: 3px;
+      accent-color: var(--accent);
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    .wife-source-warning {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--amber-bg);
+      color: var(--amber-text);
+      border: 1px solid var(--amber-border);
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
     .add-bupot-btn {
       margin-top: 14px;
       width: 100%;
@@ -4127,7 +4189,28 @@
 
           <!-- PANEL MENU 1: KARYAWAN (BUKTI POTONG) -->
           <div id="panel-karyawan">
+            <div id="bupot-ter-notice" class="hidden"></div>
             <div id="bupot-list" class="bupot-list"></div>
+
+            <!-- Pilihan Sumber Penghasilan Istri pada Status KK -->
+            <div id="wife-source-wrap" class="wife-source-card hidden">
+              <div class="wife-source-title">Sumber Penghasilan Istri (Status KK)</div>
+              <div class="wife-source-options" role="radiogroup" aria-label="Sumber penghasilan istri">
+                <label class="wife-source-option" data-wife-source="auto">
+                  <input type="radio" name="wifeIncomeSource" value="auto" onchange="setWifeIncomeSource(this.value)" />
+                  <span><strong>Biarkan aplikasi menentukan otomatis</strong> berdasarkan bukti potong &amp; usaha istri yang diisi.</span>
+                </label>
+                <label class="wife-source-option" data-wife-source="single">
+                  <input type="radio" name="wifeIncomeSource" value="single" onchange="setWifeIncomeSource(this.value)" />
+                  <span><strong>Satu pemberi kerja saja</strong> (tidak terkait usaha suami — bersifat final sesuai Pasal 8 ayat 1 UU PPh).</span>
+                </label>
+                <label class="wife-source-option" data-wife-source="multi">
+                  <input type="radio" name="wifeIncomeSource" value="multi" onchange="setWifeIncomeSource(this.value)" />
+                  <span><strong>Lebih dari satu pemberi kerja atau ada usaha/pekerjaan bebas</strong> (digabung ke SPT suami, PTKP K/I).</span>
+                </label>
+              </div>
+              <div id="wife-source-conflict" class="wife-source-warning hidden"></div>
+            </div>
 
             <!-- Checkbox Khusus Tab Istri pada Status KK -->
             <label id="wife-business-wrap" class="wife-checkbox-wrap hidden">
@@ -4258,6 +4341,9 @@
             <!-- Info Khusus Penghasilan Istri (Status KK: Final / Final Gugur) -->
             <div id="wife-status-notice" class="hidden"></div>
 
+            <!-- Info TER yang digantikan BPA1/BPA2 masa Desember -->
+            <div id="ter-superseded-notice" class="hidden"></div>
+
             <!-- 2. Kertas Kerja Perhitungan SPT -->
             <div id="receipt-container" class="section-block"></div>
 
@@ -4342,7 +4428,7 @@
         <div class="legal-point">
           <div class="legal-point-title">4. PMK No. 101/PMK.010/2016 &amp; PMK No. 168 Tahun 2023 (PTKP &amp; PPh Pasal 21)</div>
           <div>
-            PTKP OP <strong>Rp 54.000.000</strong>; tambahan Kawin <strong>Rp 4.500.000</strong>; tambahan per tanggungan (maks. 3) <strong>Rp 4.500.000</strong>; tambahan istri digabung (K/I) <strong>Rp 54.000.000</strong>. Biaya Jabatan pegawai tetap <strong>5% dari bruto</strong> maks. Rp 500.000/bulan (Rp 6.000.000/tahun). Untuk <strong>Bukan Pegawai</strong> (pekerjaan bebas/tenaga ahli), DPP PPh Pasal 21 adalah <strong>50% dari penghasilan bruto</strong> dikalikan tarif Pasal 17.
+            PTKP OP <strong>Rp 54.000.000</strong>; tambahan Kawin <strong>Rp 4.500.000</strong>; tambahan per tanggungan (maks. 3) <strong>Rp 4.500.000</strong>; tambahan istri digabung (K/I) <strong>Rp 54.000.000</strong>. Biaya Jabatan pegawai tetap <strong>5% dari bruto</strong> maks. Rp 500.000/bulan (Rp 6.000.000/tahun), ditambah pengurang iuran pensiun, THT, atau JHT/JP yang dibayar pegawai melalui pemberi kerja. Untuk <strong>Bukan Pegawai</strong> (pekerjaan bebas/tenaga ahli), DPP PPh Pasal 21 adalah <strong>50% dari penghasilan bruto</strong> dikalikan tarif Pasal 17.
           </div>
         </div>
 
@@ -4697,6 +4783,7 @@
       zakatWife: 0,
       ownerTab: 'husband',     // 'husband' | 'wife'
       wifeRelatedBusiness: false,
+      wifeIncomeSource: 'auto', // 'auto' | 'single' | 'multi'
       activeMenu: 'karyawan',  // 'karyawan' | 'usaha' | 'kredit'
       bupots: [],
       businesses: [],
@@ -4722,6 +4809,7 @@
         brutoPerMonth: 0,
         months: 12,
         thr: 0,
+        iuranPerMonth: 0,
       };
     }
 
@@ -5095,6 +5183,7 @@
             pphFinal: 0,
             totalBruto: 0,
             biayaJabatan: 0,
+            iuran: 0,
             dpp: 0,
             months,
             empPtkp,
@@ -5114,6 +5203,7 @@
             pphFinal: computePesangonFinalTax(totalBruto),
             totalBruto,
             biayaJabatan: 0,
+            iuran: 0,
             dpp: 0,
             months,
             empPtkp,
@@ -5135,6 +5225,7 @@
             pphFinal: 0,
             totalBruto,
             biayaJabatan: 0,
+            iuran: 0,
             dpp,
             months,
             empPtkp,
@@ -5155,6 +5246,7 @@
             pphFinal: pph26,
             totalBruto,
             biayaJabatan: 0,
+            iuran: 0,
             dpp: 0,
             months,
             empPtkp,
@@ -5176,6 +5268,7 @@
             pphFinal: 0,
             totalBruto,
             biayaJabatan: 0,
+            iuran: 0,
             dpp: netoBruto,
             months,
             empPtkp,
@@ -5194,16 +5287,19 @@
             pphFinal: 0,
             totalBruto,
             biayaJabatan: 0,
+            iuran: 0,
             dpp: 0,
             months,
             empPtkp,
           };
         }
 
-        // 1721-A1 / 1721-A2: pegawai tetap.
-        // Biaya Jabatan: 5% dari bruto, maks Rp 500.000/bulan (maks Rp 6.000.000/thn) sesuai PMK 168/2023
+        // BPA1 / BPA2 / TER: pegawai tetap.
+        // Biaya Jabatan: 5% dari bruto, maks Rp 500.000/bulan (maks Rp 6.000.000/thn)
+        // plus pengurang iuran pensiun/THT/JHT/JP yang dibayar pegawai (PMK 168/2023).
         const biayaJabatan = Math.min(Math.round(totalBruto * 0.05), months * 500000);
-        const neto = Math.max(0, totalBruto - biayaJabatan);
+        const iuran = Math.max(0, Number(b.iuranPerMonth) || 0) * months;
+        const neto = Math.max(0, totalBruto - biayaJabatan - iuran);
         const pkpEmp = roundPKP(Math.max(0, neto - empPtkp.amount));
         const estPph = calcProgressiveTax(pkpEmp).totalTax;
 
@@ -5217,6 +5313,7 @@
           pphFinal: 0,
           totalBruto,
           biayaJabatan,
+          iuran,
           dpp: neto,
           months,
           empPtkp,
@@ -5240,6 +5337,7 @@
           pphFinal: pphInput,
           totalBruto: grossInput,
           biayaJabatan: 0,
+          iuran: 0,
           dpp: 0,
           months: 12,
           empPtkp,
@@ -5261,6 +5359,7 @@
           pphFinal: 0,
           totalBruto: grossInput,
           biayaJabatan: 0,
+          iuran: 0,
           dpp: 0,
           months: 12,
           empPtkp,
@@ -5277,6 +5376,7 @@
         pphFinal: 0,
         totalBruto: 0,
         biayaJabatan: 0,
+        iuran: 0,
         dpp: neto,
         months: 12,
         empPtkp,
@@ -5454,6 +5554,58 @@
       return out;
     }
 
+    /**
+     * Abaikan kartu TER bila pemilik yang sama memiliki BPA1/BPA2 dari pemberi kerja yang sama
+     * (nama sama, atau salah satunya kosong) agar tidak terjadi penghitungan ganda.
+     */
+    function dropSupersededTer(items) {
+      const kept = [];
+      const dropped = [];
+      items.forEach((i) => {
+        if (i.bupotType !== 'TER') {
+          kept.push(i);
+          return;
+        }
+        const n = (i.raw.name || '').trim().toLowerCase();
+        const replacedBy = items.find((o) =>
+          (o.bupotType === 'BPA1' || o.bupotType === 'BPA2') &&
+          o.raw.owner === i.raw.owner &&
+          (!n || !(o.raw.name || '').trim() || (o.raw.name || '').trim().toLowerCase() === n));
+        if (replacedBy) {
+          dropped.push({ ter: i, by: replacedBy });
+        } else {
+          kept.push(i);
+        }
+      });
+      return { kept, dropped };
+    }
+
+    /**
+     * Klasifikasi bukti potong aktif milik istri:
+     * - Hanya bukti potong pegawai tetap (BPA1/BPA2/TER) yang dihitung sebagai pemberi kerja.
+     * - Bukti potong final (BP21F/BPNR/BP26) & Penyetoran Sendiri (SETOR) tidak memicu penggabungan.
+     * - Bukti potong non-final lainnya (BP21 bukan pegawai, BPPU, Digunggung, Unggah Dokumen) memicu penggabungan.
+     */
+    function classifyWifeIncome(activeWife) {
+      const employers = new Set();
+      let otherNonFinalNeto = 0;
+      let otherNonFinalCount = 0;
+      let employerPph = 0;
+      activeWife.forEach((i) => {
+        const mode = getBupotMeta(i.raw.bupotType).mode;
+        if (i.isFinal || mode === 'kredit') return;
+        if (mode === 'normal') {
+          const key = (i.raw.name || '').trim().toLowerCase();
+          employers.add(key || ('#' + i.raw.id));
+          employerPph += (i.pph || 0);
+        } else {
+          otherNonFinalNeto += (i.neto || 0);
+          otherNonFinalCount += 1;
+        }
+      });
+      return { employers: employers.size, otherNonFinalNeto, otherNonFinalCount, employerPph };
+    }
+
     function evaluateScenario(statusOverride) {
       const status = statusOverride || state.status;
       const married = isMarried(status);
@@ -5471,6 +5623,13 @@
           activeWife.push({ raw: b, ...comp });
         }
       });
+
+      // Cegah penghitungan ganda bila TER dan BPA1/BPA2 pemberi kerja yang sama diisi bersamaan.
+      const terResH = dropSupersededTer(activeHusband);
+      const terResW = dropSupersededTer(activeWife);
+      activeHusband.splice(0, activeHusband.length, ...terResH.kept);
+      activeWife.splice(0, activeWife.length, ...terResW.kept);
+      const supersededTer = [...terResH.dropped, ...terResW.dropped];
 
       // ---- Komponen usaha / pekerjaan bebas ----
       const bizRows = computeBusinessBreakdown(collectActiveBusinesses(status), status);
@@ -5549,6 +5708,7 @@
         bizNetoH, bizNetoW, bizCreditH, bizCreditW,
         bupotNetoH, bupotNetoW, bupotPphH, bupotPphW,
         bupotFinalRows, bupotFinalGross, bupotFinalTax, bupotFormLabel,
+        supersededTer,
         otherNetoH, otherNetoW,
         foreignNetoH, foreignNetoW,
         activeCreditsH, activeCreditsW,
@@ -5595,10 +5755,26 @@
 
       // 2. STATUS KK (Kawin — NPWP Gabung)
       if (status === 'KK') {
-        const wifeCount = activeWife.length;
-        const wifeNonFinalIncome = bizNetoW + otherNetoW + foreignNetoW;
-        const wifeFinal = wifeCount === 1 && !state.wifeRelatedBusiness && wifeNonFinalIncome === 0;
-        const wifeMerged = wifeCount >= 2 || (wifeCount >= 1 && state.wifeRelatedBusiness) || wifeNonFinalIncome > 0;
+        const src = classifyWifeIncome(activeWife);
+        const wifeCount = src.employers;
+        const wifeNonFinalIncome = bizNetoW + otherNetoW + foreignNetoW + src.otherNonFinalNeto;
+        const autoFinal = wifeCount === 1 && !state.wifeRelatedBusiness && wifeNonFinalIncome === 0;
+        const wifeSource = ['auto', 'single', 'multi'].includes(state.wifeIncomeSource) ? state.wifeIncomeSource : 'auto';
+        let wifeFinal = autoFinal;
+        if (wifeSource === 'single') {
+          wifeFinal = wifeCount >= 1 && wifeNonFinalIncome === 0 && !state.wifeRelatedBusiness;
+        } else if (wifeSource === 'multi') {
+          wifeFinal = false;
+        }
+        const wifeMerged = !wifeFinal && (wifeCount >= 1 || wifeNonFinalIncome > 0);
+        const wifeSourceConflict = wifeSource === 'single' && (wifeNonFinalIncome > 0 || state.wifeRelatedBusiness);
+        const wifeMeta = {
+          wifeEmployerCount: wifeCount,
+          wifeOtherNonFinalNeto: src.otherNonFinalNeto,
+          wifeOtherNonFinalCount: src.otherNonFinalCount,
+          wifeIncomeSource: wifeSource,
+          wifeSourceConflict,
+        };
 
         if (wifeMerged) {
           const ptkp = getPTKP('K/I', dep);
@@ -5619,6 +5795,7 @@
 
           return {
             ...sharedTail,
+            ...wifeMeta,
             status,
             mode: 'KK_MERGED',
             hasAnyActive,
@@ -5641,24 +5818,33 @@
           };
         }
 
-        // KK dengan Istri 0 penghasilan non-final ATAU 1 bupot aktif bersifat FINAL
+        // KK dengan Istri 0 penghasilan non-final ATAU 1 pemberi kerja bersifat FINAL
         const ptkp = getPTKP('K', dep);
         const pkpRaw = Math.max(0, netoEffH - ptkp.amount);
         const pkp = roundPKP(pkpRaw);
         const tax = calcProgressiveTax(pkp);
         const foreignRowsH = computeForeignBreakdown(activeForeignH, pkp, tax.totalTax, tax.totalTax);
         const creditDetailH = buildOwnerCreditDetail('husband', activeHusband, bizRows, activeCreditsH, foreignRowsH, selfH, true);
-        // Kredit non-final mandiri di tab istri (misal PPh 22 pembelian emas / PPh 25) tetap masuk 1 SPT KK,
+        // Kredit non-final mandiri (tab Istri / Penyetoran Sendiri) tetap masuk 1 SPT KK,
         // sedangkan PPh 21 dari 1 pemberi kerja istri tetap Final (tidak dikreditkan).
-        const creditDetailW = buildOwnerCreditDetail('wife', activeWife, bizRows, activeCreditsW, [], selfW, false);
+        const creditDetailW = buildOwnerCreditDetail(
+          'wife',
+          activeWife.filter((i) => i.bupotType === 'SETOR'),
+          bizRows,
+          activeCreditsW,
+          [],
+          selfW,
+          true
+        );
         const creditDetailTotal = mergeCreditDetails(creditDetailH, creditDetailW);
         const pphH = creditDetailH.netKredit;
-        const pphW = bupotPphW;
+        const pphW = src.employerPph;
         const kredit = creditDetailTotal.netKredit;
         const diff = tax.totalTax - kredit;
 
         return {
           ...sharedTail,
+          ...wifeMeta,
           status,
           mode: wifeFinal ? 'KK_FINAL' : 'KK_NONE',
           hasAnyActive,
@@ -5758,6 +5944,7 @@
           zakatWife: state.zakatWife,
           ownerTab: state.ownerTab,
           wifeRelatedBusiness: state.wifeRelatedBusiness,
+          wifeIncomeSource: state.wifeIncomeSource,
           activeMenu: state.activeMenu,
           bupots: state.bupots,
           businesses: state.businesses,
@@ -5802,6 +5989,7 @@
         state.zakatWife = Math.max(0, Number(parsed.zakatWife) || 0);
         state.ownerTab = parsed.ownerTab === 'wife' ? 'wife' : 'husband';
         state.wifeRelatedBusiness = !!parsed.wifeRelatedBusiness;
+        state.wifeIncomeSource = ['auto', 'single', 'multi'].includes(parsed.wifeIncomeSource) ? parsed.wifeIncomeSource : 'auto';
         state.activeMenu = ['karyawan', 'usaha', 'kredit'].includes(parsed.activeMenu) ? parsed.activeMenu : 'karyawan';
 
         const bupots = Array.isArray(parsed.bupots) ? parsed.bupots : [];
@@ -5856,6 +6044,7 @@
       state.zakatWife = 0;
       state.ownerTab = 'husband';
       state.wifeRelatedBusiness = false;
+      state.wifeIncomeSource = 'auto';
       state.activeMenu = 'karyawan';
       state.bupots = [createEmptyBupot('husband')];
       state.businesses = [];
@@ -6233,6 +6422,15 @@
 
     function toggleWifeBusiness(checked) {
       state.wifeRelatedBusiness = !!checked;
+      renderBupotSection();
+      renderProfileUI();
+      renderResults();
+      persistSoon();
+    }
+
+    function setWifeIncomeSource(val) {
+      state.wifeIncomeSource = ['auto', 'single', 'multi'].includes(val) ? val : 'auto';
+      renderBupotSection();
       renderProfileUI();
       renderResults();
       persistSoon();
@@ -6262,6 +6460,7 @@
         target.brutoPerMonth = 0;
         target.months = 12;
         target.thr = 0;
+        target.iuranPerMonth = 0;
       }
 
       renderBupotSection();
@@ -6300,8 +6499,12 @@
       if (isSingleGrossMode(nextMeta.mode)) {
         b.months = 1;
         b.thr = 0;
+        b.iuranPerMonth = 0;
       } else if (isSingleGrossMode(prevMeta.mode)) {
         b.months = 12;
+      }
+      if (nextMeta.mode !== 'normal') {
+        b.iuranPerMonth = 0;
       }
 
       updateSingleBrutoPreview(b);
@@ -6429,8 +6632,10 @@
 
       return `
         Biaya Jabatan: <strong>${formatRp(comp.biayaJabatan)}</strong> ·
+        ${comp.iuran > 0 ? `Iuran Pensiun/JHT/JP: <strong>${formatRp(comp.iuran)}</strong> · ` : ''}
         Neto Setahun: <strong>${formatRp(comp.neto)}</strong> ·
         Est. PPh 21 Dipotong (${comp.empPtkp.code}): <strong>${formatRp(comp.pph)}</strong>
+        <span class="bruto-note">Angka mode gaji bruto bersifat estimasi. Untuk hasil akurat sesuai SPT, gunakan <strong>Input Langsung</strong> dari angka neto dan PPh pada bukti potong BPA1/BPA2 tahunan.</span>
         ${isWifeMarried ? '<span class="bruto-note">Pemotongan pemberi kerja karyawati kawin otomatis memakai PTKP TK/0 (Rp 54.000.000) sesuai Pasal 7 ayat (2) UU PPh &amp; PMK 168/2023.</span>' : ''}
       `;
     }
@@ -6548,10 +6753,13 @@
       const alerts = [];
 
       if (info.overLimit && info.usingNonPembukuan) {
+        const finalNote = info.usingFinal
+          ? ' Bila omzet Rp 4,8 Miliar baru terlampaui pada tahun pajak berjalan, PPh Final UMKM 0,5% tetap dihitung hingga akhir tahun pajak berjalan dan wajib beralih ke Pembukuan mulai tahun pajak berikutnya (Pasal 61 PP 55/2022 jo. PP 20/2026).'
+          : '';
         alerts.push(`
           <div class="guardrail-alert danger">
             <div class="guardrail-alert-title">Peredaran bruto gabungan mencapai atau melebihi Rp 4,8 Miliar</div>
-            <div>Total omzet usaha + pekerjaan bebas (termasuk suami-istri) saat ini <strong>${formatRp(info.grossTotal)}</strong>. Wajib Pajak <strong>wajib menyelenggarakan Pembukuan</strong> dan tidak lagi dapat memakai PPh Final UMKM 0,5% maupun NPPN (Pasal 1 PER-17/PJ/2015 &amp; Pasal 57 ayat (2) huruf e PP 20/2026).</div>
+            <div>Total omzet usaha + pekerjaan bebas (termasuk suami-istri) saat ini <strong>${formatRp(info.grossTotal)}</strong>. Wajib Pajak <strong>wajib menyelenggarakan Pembukuan</strong> dan tidak lagi dapat memakai PPh Final UMKM 0,5% maupun NPPN pada tahun berikutnya (Pasal 1 PER-17/PJ/2015 &amp; PP 55/2022 jo. PP 20/2026).${finalNote}</div>
           </div>
         `);
       } else if (info.overLimit) {
@@ -7082,7 +7290,7 @@
                   </div>
                 </div>
                 ` : `
-                <div class="input-grid-bruto">
+                <div class="${meta.mode === 'normal' ? 'input-grid-2' : 'input-grid-bruto'}">
                   <div>
                     <label class="field-label" for="bruto-${b.id}">Penghasilan Bruto / Bulan (Rp)</label>
                     <div class="input-wrap">
@@ -7130,6 +7338,24 @@
                       />
                     </div>
                   </div>
+                  ${meta.mode === 'normal' ? `
+                  <div>
+                    <label class="field-label" for="iuran-${b.id}">Iuran Pensiun/JHT/JP / Bulan (opsional)</label>
+                    <div class="input-wrap">
+                      <span class="input-prefix">Rp</span>
+                      <input
+                        id="iuran-${b.id}"
+                        type="text"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        class="text-input has-prefix tabular"
+                        value="${formatInputVal(b.iuranPerMonth)}"
+                        placeholder="0"
+                        oninput="handleMoneyField(${b.id}, 'iuranPerMonth', this)"
+                      />
+                    </div>
+                  </div>
+                  ` : ''}
                 </div>
                 `}
                 <div id="bruto-preview-${b.id}" class="bruto-preview tabular">
@@ -7141,8 +7367,51 @@
         `;
       }).join('');
 
-      // Checkbox khusus Tab Istri pada status KK
+      const calc = evaluateScenario();
+
+      // Banner jika ada TER yang digantikan oleh BPA1/BPA2 pemberi kerja yang sama
+      const terBanner = document.getElementById('bupot-ter-notice');
+      if (terBanner) {
+        const ownerSuperseded = (calc.supersededTer || []).filter((x) => x.ter.raw.owner === activeOwner);
+        if (ownerSuperseded.length > 0) {
+          terBanner.className = 'soft-notice merged-notice';
+          terBanner.innerHTML = `
+            <div class="soft-notice-title">TER digantikan BPA1/BPA2 masa Desember</div>
+            <div>${ownerSuperseded.length} kartu TER tidak ikut dihitung karena pemilik yang sama sudah memiliki BPA1/BPA2 dari pemberi kerja yang sama (mencegah penghitungan ganda). Bila kartu TER berasal dari pemberi kerja berbeda, isi <strong>Nama Pemberi Kerja</strong> pada tiap kartu.</div>
+          `;
+        } else {
+          terBanner.className = 'hidden';
+          terBanner.innerHTML = '';
+        }
+      }
+
+      // Pilihan sumber penghasilan istri & checkbox khusus Tab Istri pada status KK
       const showWifeCheckbox = state.status === 'KK' && state.ownerTab === 'wife';
+      const wifeSourceWrap = document.getElementById('wife-source-wrap');
+      if (wifeSourceWrap) {
+        wifeSourceWrap.classList.toggle('hidden', !showWifeCheckbox);
+        const curSource = ['auto', 'single', 'multi'].includes(state.wifeIncomeSource) ? state.wifeIncomeSource : 'auto';
+        wifeSourceWrap.querySelectorAll('.wife-source-option').forEach((opt) => {
+          const val = opt.dataset.wifeSource;
+          opt.classList.toggle('active', val === curSource);
+          const radio = opt.querySelector('input[type="radio"]');
+          if (radio) radio.checked = (val === curSource);
+        });
+        const conflictEl = document.getElementById('wife-source-conflict');
+        if (conflictEl) {
+          if (showWifeCheckbox && calc.wifeSourceConflict) {
+            conflictEl.classList.remove('hidden');
+            conflictEl.innerHTML = '<strong>Peringatan:</strong> Pilihan "Satu pemberi kerja saja" bertentangan dengan data (ada usaha/pekerjaan bebas istri, penghasilan non-final lain, atau hubungan usaha dengan suami). Sesuai Pasal 8 ayat (1) UU PPh, penghasilan istri tetap digabung ke SPT suami.';
+          } else if (showWifeCheckbox && curSource === 'single' && (calc.wifeEmployerCount || 0) >= 2) {
+            conflictEl.classList.remove('hidden');
+            conflictEl.innerHTML = '<strong>Catatan:</strong> Terdapat lebih dari 1 kartu pegawai pada tab Istri. Pastikan seluruh kartu berasal dari 1 pemberi kerja yang sama sesuai bukti potong agar status final sah.';
+          } else {
+            conflictEl.classList.add('hidden');
+            conflictEl.innerHTML = '';
+          }
+        }
+      }
+
       const wifeCbWrap = document.getElementById('wife-business-wrap');
       wifeCbWrap.classList.toggle('hidden', !showWifeCheckbox);
       document.getElementById('wife-business-cb').checked = state.wifeRelatedBusiness;
@@ -7187,7 +7456,7 @@
         <div class="credit-summary-rows tabular">
           <div class="credit-summary-row">
             <span>Dari Menu Bukti Potong (${calc.bupotFormLabel})</span>
-            <strong>${isWifeKkFinal ? `Rp 0 (Final ${formatRp(calc.pphW)})` : formatRp(fromKaryawan)}</strong>
+            <strong>${isWifeKkFinal ? (fromKaryawan > 0 ? `${formatRp(fromKaryawan)} (Final ${formatRp(calc.pphW)})` : `Rp 0 (Final ${formatRp(calc.pphW)})`) : formatRp(fromKaryawan)}</strong>
           </div>
           <div class="credit-summary-row">
             <span>Dari Kartu Usaha &amp; Pekerjaan Bebas</span>
@@ -7761,6 +8030,7 @@
       renderFinalUmkmSummary(calc);
       renderFinalBupotSummary(calc);
       renderWifeNotice(calc);
+      renderTerSupersededNotice(calc);
       renderReceipt(calc);
       renderBrackets(calc);
       renderAutoExplanation(calc);
@@ -8215,6 +8485,22 @@
       `;
     }
 
+    function renderTerSupersededNotice(calc) {
+      const box = document.getElementById('ter-superseded-notice');
+      if (!box) return;
+      const dropped = calc.supersededTer || [];
+      if (dropped.length === 0) {
+        box.className = 'hidden';
+        box.innerHTML = '';
+        return;
+      }
+      box.className = 'soft-notice merged-notice';
+      box.innerHTML = `
+        <div class="soft-notice-title">TER digantikan BPA1/BPA2 masa Desember</div>
+        <div>${dropped.length} kartu bukti potong bulanan TER diabaikan agar tidak dihitung ganda bersama BPA1/BPA2 dari pemberi kerja yang sama. Bila berasal dari pemberi kerja berbeda, isi Nama Pemberi Kerja pada masing-masing kartu.</div>
+      `;
+    }
+
     function renderWifeNotice(calc) {
       const box = document.getElementById('wife-status-notice');
 
@@ -8222,13 +8508,16 @@
         const wifeExtraCredit = calc.creditDetailW.netKredit;
         const wifeFinalRows = (calc.bupotFinalRows || []).filter((r) => r.raw.owner === 'wife');
         const wifePesangonFinal = calc.activeWife.length >= 1 && calc.activeWife.every((i) => i.isFinal);
+        const manualSingleNote = calc.wifeIncomeSource === 'single'
+          ? ' Pilihan manual "Satu pemberi kerja saja" aktif — pastikan seluruh bukti potong sesuai kondisi sebenarnya.'
+          : ' Cocokkan kembali dengan bukti potong yang diterima (hanya dari 1 pemberi kerja).';
         const reasonText = wifePesangonFinal
           ? `berasal dari bukti potong yang bersifat final, yaitu <strong>penghasilan yang telah dipotong PPh Final (BP21 Final pesangon/manfaat pensiun atau BPNR/BP26)</strong> sesuai Pasal 4 ayat (2) UU PPh, sehingga tidak digabung ke PKP suami`
           : `berasal dari 1 pemberi kerja dan tidak terkait usaha suami (Pasal 8 ayat 1 UU PPh), sehingga tidak digabung ke PKP suami`;
         box.className = 'soft-notice final-notice';
         box.innerHTML = `
           <div class="soft-notice-title">Penghasilan Istri Bersifat Final — Dilaporkan di Lampiran Penghasilan Final SPT Suami</div>
-          <div>Karena penghasilan istri ${reasonText}. PTKP tetap <strong>${calc.ptkp.code}</strong>.${wifeExtraCredit > 0 ? ` Kredit pajak non-final mandiri pada tab Istri (${formatRp(wifeExtraCredit)}) tetap diperhitungkan dalam 1 SPT keluarga.` : ''}</div>
+          <div>Karena penghasilan istri ${reasonText}. PTKP tetap <strong>${calc.ptkp.code}</strong>.${manualSingleNote}${wifeExtraCredit > 0 ? ` Kredit pajak non-final mandiri pada tab Istri (${formatRp(wifeExtraCredit)}) tetap diperhitungkan dalam 1 SPT keluarga.` : ''}</div>
           <div class="final-meta-row tabular">
             <span>Neto Istri: <strong>${formatRp(calc.netoW)}</strong></span>
             <span>PPh 21 Dipotong: <strong>${formatRp(calc.pphW)}</strong></span>
@@ -8242,8 +8531,16 @@
         `;
       } else if (calc.mode === 'KK_MERGED') {
         let reason;
-        if (calc.activeWife.length >= 2) {
-          reason = `memiliki ${calc.activeWife.length} pemberi kerja`;
+        const empCount = calc.wifeEmployerCount ?? calc.activeWife.length;
+        const otherBupot = calc.wifeOtherNonFinalNeto ?? 0;
+        if (calc.wifeSourceConflict) {
+          reason = 'pilihan "Satu pemberi kerja saja" bertentangan dengan adanya usaha/pekerjaan bebas, penghasilan non-final lain, atau hubungan usaha dengan suami';
+        } else if (calc.wifeIncomeSource === 'multi' && empCount <= 1 && otherBupot === 0 && calc.bizNetoW === 0 && calc.otherNetoW === 0 && calc.foreignNetoW === 0 && !state.wifeRelatedBusiness) {
+          reason = 'dipilih memiliki lebih dari satu pemberi kerja atau sumber penghasilan tambahan';
+        } else if (empCount >= 2) {
+          reason = `memiliki ${empCount} pemberi kerja`;
+        } else if (otherBupot > 0) {
+          reason = 'memiliki penghasilan bukan pegawai atau bukti potong non-final selain pegawai tetap (BP21/BPPU/Digunggung)';
         } else if (calc.bizNetoW > 0) {
           reason = 'menjalankan usaha/pekerjaan bebas dengan skema NPPN atau Pembukuan (penghasilan non-final)';
         } else if (calc.otherNetoW > 0 || calc.foreignNetoW > 0) {
@@ -8421,12 +8718,18 @@
         const reasons = [];
 
         if (calc.mode === 'KK_MERGED') {
-          if (calc.activeWife.length >= 2) {
+          const empCount = calc.wifeEmployerCount ?? calc.activeWife.length;
+          const otherBupot = calc.wifeOtherNonFinalNeto ?? 0;
+          if (empCount >= 2) {
             reasons.push('sifat final penghasilan istri gugur karena bekerja pada lebih dari 1 pemberi kerja sehingga digabung ke SPT Suami');
+          } else if (otherBupot > 0) {
+            reasons.push('sifat final penghasilan istri gugur karena memiliki penghasilan non-final selain pegawai tetap (BP21/BPPU/Digunggung) sehingga digabung ke SPT Suami');
           } else if (calc.bizNetoW > 0) {
             reasons.push('istri menjalankan usaha/pekerjaan bebas dengan skema NPPN atau Pembukuan sehingga penghasilan netonya digabung ke SPT Suami');
           } else if (calc.otherNetoW > 0 || calc.foreignNetoW > 0) {
             reasons.push('istri memiliki penghasilan non-final lainnya atau penghasilan luar negeri sehingga digabung ke SPT Suami');
+          } else if (calc.wifeIncomeSource === 'multi') {
+            reasons.push('sumber penghasilan istri dipilih lebih dari satu pemberi kerja sehingga digabung ke SPT Suami');
           } else {
             reasons.push('sifat final penghasilan istri gugur karena penghasilannya berasal dari usaha/pekerjaan bebas yang berhubungan dengan suami');
           }
@@ -8781,8 +9084,13 @@
       let note = '';
       if (diffTax > 0) {
         note = `Opsi <strong>KK lebih hemat ${formatRp(diffTax)}</strong> dibanding PH/MT karena penghasilan istri tidak mendorong lapisan tarif progresif lebih tinggi.`;
+      } else if (diffTax < 0 && simKK.mode === 'KK_FINAL' && simKK.finalTaxTotal === simPH.finalTaxTotal) {
+        note = `Total pajak keluarga pada <strong>PH/MT lebih rendah ${formatRp(Math.abs(diffTax))}</strong> karena pada KK penghasilan istri berstatus final sehingga PTKP istri tidak terpakai, sedangkan pada PH/MT penghasilan digabung dengan PTKP K/I. Status PH/MT mensyaratkan perjanjian pisah harta atau NPWP/kewajiban pajak istri terpisah dan pelaporan 2 SPT.`;
       } else if (diffTax < 0) {
-        note = `Total pajak keluarga pada <strong>PH/MT lebih rendah ${formatRp(Math.abs(diffTax))}</strong> dibanding KK. Pada WP dengan usaha PPh Final UMKM, kuota omzet bebas PPh Rp 500 juta dihitung <strong>terpisah</strong> untuk suami dan istri pada status PH/MT, sedangkan pada KK hanya 1x.`;
+        const extra = simKK.mode === 'KK_FINAL'
+          ? ' Selain itu, pada KK penghasilan istri berstatus final sehingga PTKP istri tidak terpakai.'
+          : '';
+        note = `Total pajak keluarga pada <strong>PH/MT lebih rendah ${formatRp(Math.abs(diffTax))}</strong> dibanding KK. Pada WP dengan usaha PPh Final UMKM, kuota omzet bebas PPh Rp 500 juta dihitung <strong>terpisah</strong> untuk suami dan istri pada status PH/MT, sedangkan pada KK hanya 1x.${extra}`;
       } else {
         note = `<strong>Total beban pajak keluarga sama persis (${formatRp(simKK.familyTotalTax)})</strong> pada kombinasi penghasilan saat ini. Status KK lebih ringkas karena cukup menyampaikan 1 SPT.`;
       }
@@ -9047,13 +9355,16 @@
           cells: ['Total', '', '', formatRp(sumOf(bupotNonFinal, 'totalBruto')), formatRp(sumOf(bupotNonFinal, 'neto')), formatRp(sumOf(bupotNonFinal, 'pph'))],
           cls: 'rp-total',
         });
+        const terNote = (calc.supersededTer && calc.supersededTer.length > 0)
+          ? ` Catatan: ${calc.supersededTer.length} kartu TER digantikan oleh BPA1/BPA2 masa Desember dari pemberi kerja yang sama agar tidak dihitung ganda.`
+          : '';
         blocks.push({
           kind: 'table',
           title: 'C.1 Bukti Potong Non-Final yang Digabung',
           head: ['Jenis', 'Nama / Instansi', 'Pemilik', 'Bruto', 'Neto / Dasar', 'PPh Dipotong'],
           num: [3, 4, 5],
           rows: rowsC1,
-          note: '<div class="rp-note">Bukti potong non-final digabung ke penghasilan neto dan PPh yang dipotongnya dapat dikreditkan (Pasal 28 UU PPh). Mode bruto memakai Biaya Jabatan 5% (maks. Rp 500.000 per bulan) untuk pegawai tetap, dan DPP 50% dari bruto untuk bukan pegawai. Kartu jenis Penyetoran Sendiri hanya menambah kredit pajak tanpa menambah neto.</div>',
+          note: `<div class="rp-note">Bukti potong non-final digabung ke penghasilan neto dan PPh yang dipotongnya dapat dikreditkan (Pasal 28 UU PPh). Mode bruto memakai Biaya Jabatan 5% (maks. Rp 500.000 per bulan) ditambah iuran pensiun/JHT/JP untuk pegawai tetap, dan DPP 50% dari bruto untuk bukan pegawai. Kartu jenis Penyetoran Sendiri hanya menambah kredit pajak tanpa menambah neto.${terNote}</div>`,
         });
       }
 
