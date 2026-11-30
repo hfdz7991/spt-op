@@ -4287,14 +4287,14 @@
             </div>
           </div>
 
-          <!-- PANEL MENU 4: PENGHASILAN FINAL (PASAL 4 AYAT 2 / LAMPIRAN 1770-III) -->
+          <!-- PANEL MENU 4: PENGHASILAN FINAL (PASAL 4 AYAT 2 / LAMPIRAN 2 BAGIAN A) -->
           <div id="panel-final" class="hidden">
             <div id="final-sync-summary" class="credit-summary-card"></div>
 
             <div class="credit-section-block">
               <div class="credit-section-head">
                 <div>
-                  <div class="credit-section-title">Penghasilan Dikenakan PPh Final (Lampiran 1770-III / Lampiran 2A)</div>
+                  <div class="credit-section-title">Penghasilan Dikenakan PPh Final (Lampiran 2 Bagian A)</div>
                   <div class="credit-section-sub">Bunga deposito, sewa tanah/bangunan, penjualan saham BEI, pengalihan properti, dividen, konstruksi, &amp; final lainnya</div>
                 </div>
               </div>
@@ -4368,7 +4368,7 @@
             <!-- 1c. Ringkasan penghasilan final dari bukti potong (BP21 Final / BPNR / BP26) -->
             <div id="final-bupot-summary" class="hidden"></div>
 
-            <!-- 1d. Ringkasan penghasilan final Pasal 4(2) & lainnya (Lampiran 1770-III) -->
+            <!-- 1d. Ringkasan penghasilan final Pasal 4(2) & lainnya (Lampiran 2A) -->
             <div id="final-other-summary" class="hidden"></div>
 
             <!-- Info Khusus Penghasilan Istri (Status KK: Final / Final Gugur) -->
@@ -4426,7 +4426,7 @@
       <summary>
         <div>
           <div class="legal-summary-title">Dasar Hukum &amp; Aturan Perhitungan</div>
-          <div class="legal-summary-sub">Ringkasan ketentuan UU PPh, UU HPP, PP 55/2022 jo. PP 20/2026, PER-17/PJ/2015, PMK 168/2023, dan PMK 81/2024</div>
+          <div class="legal-summary-sub">Ringkasan ketentuan UU PPh, UU HPP, PP 55/2022 jo. PP 20/2026, PER-17/PJ/2015, PMK 168/2023, PMK 81/2024, dan PER-11/PJ/2025</div>
         </div>
         <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="6 9 12 15 18 9" />
@@ -4473,9 +4473,9 @@
         </div>
 
         <div class="legal-point">
-          <div class="legal-point-title">6. Pasal 4 ayat (2) UU PPh &amp; Lampiran 1770-III (Penghasilan Dikenakan PPh Final)</div>
+          <div class="legal-point-title">6. Pasal 4 ayat (2) UU PPh &amp; Lampiran 2 Bagian A PER-11/PJ/2025 (Penghasilan Dikenakan PPh Final)</div>
           <div>
-            Penghasilan yang dikenakan <strong>PPh Final Pasal 4 ayat (2)</strong> (seperti bunga deposito/tabungan/SBI 20%, sewa tanah dan/atau bangunan 10%, penjualan saham di bursa efek 0,1% dari nilai transaksi bruto, pengalihan hak atas tanah/bangunan 2,5% atau 1%, bunga obligasi 10%, dividen OP DN tidak diinvestasikan 10%, jasa konstruksi, dan hadiah undian 25%) bersifat terpisah dari penghitungan tarif progresif Pasal 17. Penghasilan ini <strong>tidak digabung ke PKP</strong>, pajaknya <strong>tidak dapat dikreditkan</strong>, tidak menggugurkan status final istri 1 pemberi kerja pada skema KK, dan tetap wajib dilaporkan pada Lampiran Penghasilan Final SPT Tahunan.
+            Penghasilan yang dikenakan <strong>PPh Final Pasal 4 ayat (2)</strong> (seperti bunga deposito/tabungan/SBI 20%, sewa tanah dan/atau bangunan 10%, penjualan saham di bursa efek 0,1% dari nilai transaksi bruto, pengalihan hak atas tanah/bangunan 2,5% atau 1%, bunga obligasi 10%, dividen OP DN tidak diinvestasikan 10%, jasa konstruksi, dan hadiah undian 25%) bersifat terpisah dari penghitungan tarif progresif Pasal 17. Penghasilan ini <strong>tidak digabung ke PKP</strong>, pajaknya <strong>tidak dapat dikreditkan</strong>, tidak menggugurkan status final istri 1 pemberi kerja pada skema KK, dan tetap wajib dilaporkan pada Lampiran 2 Bagian A (Penghasilan yang Dikenakan Pajak Bersifat Final) SPT Tahunan.
           </div>
         </div>
 
@@ -4549,9 +4549,9 @@
 
     const STATUS_RULES = {
       TK: '<strong>Tidak Kawin (TK):</strong> Dilaporkan dalam 1 SPT pribadi dengan PTKP TK. Seluruh bukti potong digabung menjadi satu penghasilan neto.',
-      KK: '<strong>Kawin — NPWP Gabung (KK):</strong> 1 SPT Suami. Istri dengan 1 pemberi kerja bersifat <strong>Final</strong> (PTKP K); jika ≥2 pemberi kerja, menjalankan usaha/pekerjaan bebas, atau terkait usaha suami, wajib digabung (PTKP K/I).',
-      PH: '<strong>Kawin — Pisah Harta (PH):</strong> 2 SPT terpisah. Penghasilan neto Suami &amp; Istri digabung untuk menentukan tarif, lalu PPh Terutang dibagi proporsional neto (Pasal 8 ayat 3).',
-      MT: '<strong>Kawin — Istri NPWP Sendiri (MT):</strong> 2 SPT terpisah dengan mekanisme sama seperti PH: PPh Terutang gabungan dibagi secara proporsional sesuai rasio penghasilan neto.',
+      KK: '<strong>Kawin — Kepala Keluarga / NPWP Gabung (KK):</strong> 1 SPT Suami (NIK istri tergabung dalam Data Unit Keluarga). Istri dengan 1 pemberi kerja bersifat <strong>Final</strong> (PTKP K); jika ≥2 pemberi kerja, menjalankan usaha/pekerjaan bebas, atau terkait usaha suami, wajib digabung (PTKP K/I).',
+      PH: '<strong>Kawin — Pisah Harta (PH):</strong> 2 SPT terpisah. Penghasilan neto Suami &amp; Istri digabung untuk menentukan tarif, lalu PPh Terutang dibagi proporsional neto (Pasal 8 ayat 3 / Lampiran 4B).',
+      MT: '<strong>Kawin — Memilih Terpisah / NPWP Sendiri (MT):</strong> 2 SPT terpisah dengan mekanisme sama seperti PH: PPh Terutang gabungan dibagi secara proporsional sesuai rasio penghasilan neto.',
       HB: '<strong>Hidup Berpisah (HB):</strong> Berdasarkan putusan hakim. Masing-masing melaporkan 1 SPT sendiri dengan status PTKP TK.',
     };
 
@@ -4778,7 +4778,7 @@
         netoLabel: 'Penghasilan Bruto (Rp)',
         pphLabel: 'PPh Pasal 26 Dipotong (Rp)',
         brutoLabel: 'Penghasilan Bruto (Rp)',
-        hint: 'Pemotongan atas penghasilan yang dibayarkan kepada bukan subjek pajak dalam negeri. PPh Pasal 26 bersifat FINAL (20% atau tarif P3B): tidak digabung ke neto SPT, tidak dikreditkan, dilaporkan pada Lampiran Penghasilan Final.',
+        hint: 'Pemotongan atas penghasilan yang dibayarkan kepada bukan subjek pajak dalam negeri. PPh Pasal 26 bersifat FINAL (20% atau tarif P3B): tidak digabung ke neto SPT, tidak dikreditkan, dilaporkan pada Lampiran 2A (Penghasilan Final).',
       },
       {
         key: 'SETOR',
@@ -4819,7 +4819,7 @@
         netoLabel: 'Jumlah Uang Pesangon Bruto (Rp)',
         pphLabel: 'PPh Pasal 21 Final Telah Dipotong (Rp)',
         brutoLabel: 'Jumlah Uang Pesangon Bruto (Rp)',
-        hint: 'PPh 21 bersifat FINAL atas Uang Pesangon (PP 68/2009 Ps. 4: 0% s.d. 50 jt, 5% >50–100 jt, 15% >100–500 jt, 25% >500 jt). Penghasilan tidak digabung ke neto SPT dan tidak dapat dikreditkan; dilaporkan pada Lampiran Penghasilan Final.',
+        hint: 'PPh 21 bersifat FINAL atas Uang Pesangon (PP 68/2009 Ps. 4: 0% s.d. 50 jt, 5% >50–100 jt, 15% >100–500 jt, 25% >500 jt). Penghasilan tidak digabung ke neto SPT dan tidak dapat dikreditkan; dilaporkan pada Lampiran 2A (Penghasilan Final).',
       },
       {
         key: 'BP21F_PENSIUN',
@@ -4829,7 +4829,7 @@
         netoLabel: 'Jumlah Manfaat Pensiun / THT / JHT Bruto (Rp)',
         pphLabel: 'PPh Pasal 21 Final Telah Dipotong (Rp)',
         brutoLabel: 'Jumlah Manfaat Pensiun / THT / JHT Bruto (Rp)',
-        hint: 'PPh 21 bersifat FINAL atas Uang Manfaat Pensiun, THT, atau JHT dibayar sekaligus (PP 68/2009 Ps. 5: 0% s.d. 50 jt, 5% >50 jt). Penghasilan tidak digabung ke neto SPT dan tidak dapat dikreditkan; dilaporkan pada Lampiran Penghasilan Final.',
+        hint: 'PPh 21 bersifat FINAL atas Uang Manfaat Pensiun, THT, atau JHT dibayar sekaligus (PP 68/2009 Ps. 5: 0% s.d. 50 jt, 5% >50 jt). Penghasilan tidak digabung ke neto SPT dan tidak dapat dikreditkan; dilaporkan pada Lampiran 2A (Penghasilan Final).',
       },
       {
         key: 'BP26',
@@ -4840,7 +4840,7 @@
         netoLabel: 'Penghasilan Bruto (Rp)',
         pphLabel: 'PPh Pasal 26 Dipotong (Rp)',
         brutoLabel: 'Penghasilan Bruto (Rp)',
-        hint: 'Pemotongan PPh Pasal 26 atas penghasilan yang diterima wajib pajak luar negeri. Bersifat FINAL: tidak digabung ke neto SPT dan tidak dikreditkan; dilaporkan pada Lampiran Penghasilan Final.',
+        hint: 'Pemotongan PPh Pasal 26 atas penghasilan yang diterima wajib pajak luar negeri. Bersifat FINAL: tidak digabung ke neto SPT dan tidak dikreditkan; dilaporkan pada Lampiran 2A (Penghasilan Final).',
       },
       {
         key: 'BPA1',
@@ -4881,7 +4881,7 @@
         netoLabel: 'Penghasilan Neto Setahun (Rp)',
         pphLabel: 'PPh yang Dipotong/Pungut (Rp)',
         brutoLabel: 'Penghasilan Bruto (Rp)',
-        hint: 'Dokumen yang dipersamakan dengan bukti pemotongan/pemungutan (mis. SSP, bukti setor, dokumen pemungutan). Neto digabung & PPh yang dipotong/dipungut dikreditkan.',
+        hint: 'Dokumen yang dipersamakan dengan bukti pemotongan/pemungutan (mis. bukti setor/NTPN, dokumen pemungutan). Neto digabung & PPh yang dipotong/dipungut dikreditkan.',
       },
     ];
 
@@ -5544,7 +5544,7 @@
       const grossInput = Math.max(0, b.netoInput || 0);
       const pphInput = Math.max(0, b.pphInput || 0);
 
-      // BP21 final / BPNR / BP26 (final): angka hanya untuk pelaporan Lampiran Penghasilan Final,
+      // BP21 final / BPNR / BP26 (final): angka hanya untuk pelaporan Lampiran 2A (Penghasilan Final),
       // tidak menambah neto SPT dan tidak menambah kredit pajak.
       if (isFinalMode(meta.mode)) {
         return {
@@ -5957,8 +5957,8 @@
       const bupotPphH = activeHusband.reduce((sum, item) => sum + item.pph, 0);
       const bupotPphW = activeWife.reduce((sum, item) => sum + item.pph, 0);
 
-      // ---- Bukti potong karyawan dengan PPh 21 FINAL (1721-VII pesangon/manfaat pensiun) ----
-      // Final: tidak menambah neto SPT, tidak menambah kredit pajak; hanya dilaporkan di Lampiran Penghasilan Final.
+      // ---- Bukti potong dengan PPh 21 FINAL (BP21 Final pesangon/manfaat pensiun) ----
+      // Final: tidak menambah neto SPT, tidak menambah kredit pajak; hanya dilaporkan di Lampiran 2A.
       const bupotActiveAll = married ? [...activeHusband, ...activeWife] : activeHusband;
       const bupotFinalRows = bupotActiveAll.filter((i) => i.isFinal);
       const bupotFinalGross = bupotFinalRows.reduce((s, i) => s + i.totalBruto, 0);
@@ -6782,7 +6782,7 @@
       persistSoon();
     }
 
-    // ---- Handler Menu Penghasilan Final (Pasal 4 ayat 2 / Lampiran 1770-III) ----
+    // ---- Handler Menu Penghasilan Final (Pasal 4 ayat 2 / Lampiran 2 Bagian A) ----
     function addFinalIncome() {
       const owner = isMarried() ? state.ownerTab : 'husband';
       state.finalIncomes.push(createEmptyFinalIncome(owner));
@@ -7086,7 +7086,7 @@
         return `
           Bruto ${isPensiun ? 'Manfaat Pensiun / THT / JHT' : 'Uang Pesangon'}: <strong>${formatRp(comp.totalBruto)}</strong> ·
           Est. PPh 21 Final (${isPensiun ? 'Ps. 5' : 'Ps. 4'} PP 68/2009): <strong>${formatRp(comp.pphFinal)}</strong>
-          <span class="bruto-note">Bersifat FINAL: tidak digabung ke penghasilan neto SPT dan tidak dapat dikreditkan. Dilaporkan pada Lampiran Penghasilan Final.</span>
+          <span class="bruto-note">Bersifat FINAL: tidak digabung ke penghasilan neto SPT dan tidak dapat dikreditkan. Dilaporkan pada Lampiran 2A (Penghasilan Final).</span>
         `;
       }
 
@@ -7094,7 +7094,7 @@
         return `
           Bruto: <strong>${formatRp(comp.totalBruto)}</strong> ·
           Est. PPh Pasal 26 Final (20%): <strong>${formatRp(comp.pphFinal)}</strong>
-          <span class="bruto-note">Bersifat FINAL: tidak digabung ke penghasilan neto SPT dan tidak dapat dikreditkan. Dilaporkan pada Lampiran Penghasilan Final.</span>
+          <span class="bruto-note">Bersifat FINAL: tidak digabung ke penghasilan neto SPT dan tidak dapat dikreditkan. Dilaporkan pada Lampiran 2A (Penghasilan Final).</span>
         `;
       }
 
@@ -8130,7 +8130,7 @@
                 <label class="wife-checkbox-wrap" style="margin-top: 0; padding: 9px 11px;">
                   <input type="checkbox" ${c.includeIncome ? 'checked' : ''} onchange="setCreditField(${c.id}, 'includeIncome', this.checked)" />
                   <span class="wife-checkbox-text">
-                    Tambahkan penghasilan neto terkait ke perhitungan SPT (jika belum diinput di menu Karyawan / Usaha)
+                    Tambahkan penghasilan neto terkait ke perhitungan SPT (jika belum diinput di menu Bukti Potong / Usaha)
                   </span>
                 </label>
                 ${c.includeIncome ? `
@@ -8152,7 +8152,7 @@
                     <div class="field-hint">Misal royalti, hadiah, sewa harta selain tanah/bangunan, atau honorarium insidental yang belum masuk di menu lain.</div>
                   </div>
                 ` : `
-                  <div class="field-hint">Biarkan tidak dicentang untuk PPh 22 pembelian barang/emas atau jika penghasilannya sudah diinput di menu Karyawan / Usaha.</div>
+                  <div class="field-hint">Biarkan tidak dicentang untuk PPh 22 pembelian barang/emas atau jika penghasilannya sudah diinput di menu Bukti Potong / Usaha.</div>
                 `}
               </div>
 
@@ -8432,7 +8432,7 @@
       `;
     }
 
-    // ---- Render Menu 4: Penghasilan Final (Pasal 4 ayat 2 / Lampiran 1770-III) ----
+    // ---- Render Menu 4: Penghasilan Final (Pasal 4 ayat 2 / Lampiran 2 Bagian A) ----
     function renderFinalSection(calcOverride) {
       const calc = calcOverride || evaluateScenario();
       renderFinalSyncSummary(calc);
@@ -8479,7 +8479,7 @@
           ` : ''}
           ${married ? `
             <div class="credit-summary-row" style="padding-top: 4px; border-top: 1px dashed rgba(36, 71, 214, 0.22);">
-              <span>Total PPh Final Suami + Istri (Lampiran 1770-III)</span>
+              <span>Total PPh Final Suami + Istri (Lampiran 2A)</span>
               <strong>${formatRp(familyTotalFinal)}</strong>
             </div>
           ` : ''}
@@ -8566,7 +8566,7 @@
 
             <div class="form-stack">
               <div>
-                <label class="field-label" for="fintype-${f.id}">Jenis Penghasilan Final (Lampiran 1770-III Bagian A)</label>
+                <label class="field-label" for="fintype-${f.id}">Jenis Penghasilan Final (Lampiran 2 Bagian A Coretax)</label>
                 <select id="fintype-${f.id}" class="select-input" onchange="setFinalField(${f.id}, 'incomeType', this.value)">
                   ${FINAL_INCOME_TYPES.map((t) => `
                     <option value="${t.key}" ${f.incomeType === t.key ? 'selected' : ''}>${t.label}</option>
@@ -8669,7 +8669,7 @@
                         oninput="setFinalMoney(${f.id}, 'taxPaid', this)"
                       />
                     </div>
-                    <div class="field-hint">Isi sesuai SSP/kode billing yang sudah disetor (misal PHTB atau sewa ke penyewa orang pribadi).</div>
+                    <div class="field-hint">Isi sesuai bukti setor / NTPN / kode billing (atau Deposit Pajak) yang sudah dibayar (misal PHTB atau sewa ke penyewa orang pribadi).</div>
                   </div>
                 ` : ''}
               </div>
@@ -8883,7 +8883,7 @@
     }
 
     /**
-     * Ringkasan PPh Final UMKM 0,5% (Lampiran Penghasilan Final SPT Tahunan OP).
+     * Ringkasan PPh Final UMKM 0,5% (Lampiran 2A &amp; 3B-A SPT Tahunan OP).
      */
     function renderFinalUmkmSummary(calc) {
       const el = document.getElementById('final-umkm-summary');
@@ -8907,7 +8907,7 @@
       el.className = `final-strip ${hasDue ? 'has-due' : ''}`;
       el.innerHTML = `
         <div class="final-strip-head">
-          <span class="final-strip-title">PPh Final UMKM 0,5% (Penghasilan Final — Lampiran 2 SPT OP)</span>
+          <span class="final-strip-title">PPh Final UMKM 0,5% (Lampiran 2A &amp; 3B-A SPT OP)</span>
           <span class="final-strip-amount tabular">${formatRp(calc.finalTaxTotal)}</span>
         </div>
         <div class="final-strip-meta tabular">
@@ -8941,10 +8941,10 @@
       const hasPph26 = rows.some((r) => r.bupotType === 'BP26' || r.bupotType === 'BPNR');
       const hasPph21Final = rows.some((r) => r.bupotType === 'BP21F' || r.bupotType === 'BP21F_PENSIUN');
       const title = hasPph26 && hasPph21Final
-        ? 'Penghasilan Final — PPh 21 Final & PPh Pasal 26 (Lampiran Penghasilan Final)'
+        ? 'Penghasilan Final — PPh 21 Final & PPh Pasal 26 (Lampiran 2A)'
         : hasPph26
-          ? 'Penghasilan Final — PPh Pasal 26 (BPNR/BP26, Lampiran Penghasilan Final)'
-          : 'PPh 21 Final — Pesangon / Manfaat Pensiun / THT-TJHT (BP21 Final, Lampiran Penghasilan Final)';
+          ? 'Penghasilan Final — PPh Pasal 26 (BPNR/BP26, Lampiran 2A)'
+          : 'PPh 21 Final — Pesangon / Manfaat Pensiun / THT-TJHT (BP21 Final, Lampiran 2A)';
 
       const detail = rows.map((r) => `
         <div>${escapeHtml(r.raw.name || r.short)}${r.raw.owner === 'wife' ? ' (Istri)' : ''} · ${r.short} · Bruto ${formatRp(r.totalBruto)} · PPh Final ${formatRp(r.pphFinal)}</div>
@@ -8968,7 +8968,7 @@
     }
 
     /**
-     * Ringkasan penghasilan FINAL Pasal 4 ayat (2) & lainnya (Lampiran 1770-III / Lampiran 2A).
+     * Ringkasan penghasilan FINAL Pasal 4 ayat (2) & lainnya (Lampiran 2 Bagian A).
      */
     function renderFinalOtherSummary(calc) {
       const el = document.getElementById('final-other-summary');
@@ -8996,7 +8996,7 @@
       el.className = `final-strip ${hasDue ? 'has-due' : ''}`;
       el.innerHTML = `
         <div class="final-strip-head">
-          <span class="final-strip-title">PPh Final Pasal 4(2) &amp; Lainnya (Lampiran 1770-III)</span>
+          <span class="final-strip-title">PPh Final Pasal 4(2) &amp; Lainnya (Lampiran 2A)</span>
           <span class="final-strip-amount tabular">${formatRp(calc.otherFinalTaxTotal)}</span>
         </div>
         <div class="final-strip-meta tabular">
@@ -9056,7 +9056,7 @@
               </div>
             ` : ''}
             <div style="margin-top: 8px;">
-              Angsuran disetor paling lambat tanggal 15 bulan berikutnya (KAP 411125 - KJS 100). Estimasi 1/12 mengasumsikan seluruh penghasilan bersifat teratur; apabila terdapat penghasilan tidak teratur (hadiah, keuntungan pengalihan harta, honorarium insidental), penghasilan tersebut dikeluarkan terlebih dahulu dari dasar penghitungan angsuran PPh Pasal 25.
+              Angsuran disetor paling lambat tanggal 15 bulan berikutnya (KAP 411125 - KJS 100${opptMonthly > 0 ? ', atau KJS 101 untuk WP OPPT' : ''}). Estimasi 1/12 mengasumsikan seluruh penghasilan bersifat teratur; apabila terdapat penghasilan tidak teratur (hadiah, keuntungan pengalihan harta, honorarium insidental), penghasilan tersebut dikeluarkan terlebih dahulu dari dasar penghitungan angsuran PPh Pasal 25.
             </div>
           </div>
         `;
@@ -9081,7 +9081,7 @@
             </div>
           ` : ''}
           <div style="margin-top: 8px;">
-            Angsuran disetor paling lambat tanggal 15 bulan berikutnya (KAP 411125 - KJS 100), dan dapat diubah setelah menyampaikan permohonan pengurangan angsuran. Estimasi 1/12 mengasumsikan seluruh penghasilan bersifat teratur; apabila terdapat penghasilan tidak teratur (hadiah, keuntungan pengalihan harta, honorarium insidental), penghasilan tersebut dikeluarkan terlebih dahulu dari dasar penghitungan angsuran PPh Pasal 25.
+            Angsuran disetor paling lambat tanggal 15 bulan berikutnya (KAP 411125 - KJS 100${opptMonthly > 0 ? ', atau KJS 101 untuk WP OPPT' : ''}), dan dapat diubah setelah menyampaikan permohonan pengurangan angsuran. Estimasi 1/12 mengasumsikan seluruh penghasilan bersifat teratur; apabila terdapat penghasilan tidak teratur (hadiah, keuntungan pengalihan harta, honorarium insidental), penghasilan tersebut dikeluarkan terlebih dahulu dari dasar penghitungan angsuran PPh Pasal 25.
           </div>
         </div>
       `;
@@ -9267,7 +9267,7 @@
           : `berasal dari 1 pemberi kerja dan tidak terkait usaha suami (Pasal 8 ayat 1 UU PPh), sehingga tidak digabung ke PKP suami`;
         box.className = 'soft-notice final-notice';
         box.innerHTML = `
-          <div class="soft-notice-title">Penghasilan Istri Bersifat Final — Dilaporkan di Lampiran Penghasilan Final SPT Suami</div>
+          <div class="soft-notice-title">Penghasilan Istri Bersifat Final — Dilaporkan di Lampiran 2A SPT Suami</div>
           <div>Karena penghasilan istri ${reasonText}. PTKP tetap <strong>${calc.ptkp.code}</strong>.${manualSingleNote}${wifeExtraCredit > 0 ? ` Kredit pajak non-final mandiri pada tab Istri (${formatRp(wifeExtraCredit)}) tetap diperhitungkan dalam 1 SPT keluarga.` : ''}</div>
           <div class="final-meta-row tabular">
             <span>Neto Istri: <strong>${formatRp(calc.netoW)}</strong></span>
@@ -9696,7 +9696,7 @@
       }
 
       if (c.otherFinalTaxTotal > 0 || c.otherFinalGross > 0) {
-        lines.push(`PPh Final Pasal 4(2) & Lainnya (Lampiran 1770-III, final, tidak dikreditkan): ${formatRp(c.otherFinalTaxTotal)} | DPP/Bruto: ${formatRp(c.otherFinalGross)}`);
+        lines.push(`PPh Final Pasal 4(2) & Lainnya (Lampiran 2A, final, tidak dikreditkan): ${formatRp(c.otherFinalTaxTotal)} | DPP/Bruto: ${formatRp(c.otherFinalGross)}`);
       }
 
       const d = c.creditDetailTotal;
@@ -9722,7 +9722,7 @@
           : (c.diff < 0 ? `Lebih Bayar (PPh Ps. 28A) ${formatRp(Math.abs(c.diff))}` : 'Nihil (Rp 0)');
         lines.push(`Status SPT: ${st}`);
         if (c.mode === 'KK_FINAL') {
-          lines.push(`Lampiran Final Istri: Neto ${formatRp(c.netoW)} | PPh 21 Dipotong ${formatRp(c.pphW)}`);
+          lines.push(`Lampiran 2A (Final Istri): Neto ${formatRp(c.netoW)} | PPh 21 Dipotong ${formatRp(c.pphW)}`);
           if (c.bupotFinalTax > 0) lines.push(`  PPh Final Istri (BP21 Final/BPNR/BP26, tidak dikreditkan): ${formatRp(c.bupotFinalTax)}`);
         }
       }
@@ -10057,7 +10057,7 @@
             <div class="rp-status rp-status-${reportStatusClass(statusMeta)}">
               <div class="rp-status-label">Hasil simulasi: ${reportEscape(statusMeta.label)}</div>
               <div class="rp-status-val tabular">${reportEscape(statusMeta.display)}</div>
-              <div class="rp-status-note">${subText}${calc.mode === 'KK_FINAL' ? ' Penghasilan istri dilaporkan pada Lampiran Penghasilan Final SPT suami.' : ''}</div>
+              <div class="rp-status-note">${subText}${calc.mode === 'KK_FINAL' ? ' Penghasilan istri dilaporkan pada Lampiran 2A (Penghasilan Final) SPT suami.' : ''}</div>
             </div>
             ${calc.diff > 0 ? '<div class="rp-note">Kode billing setoran: KAP 411125, KJS 200 (PPh Pasal 29 Orang Pribadi).</div>' : ''}
           `,
@@ -10073,7 +10073,7 @@
         ['Mode perhitungan', REPORT_MODE_LABEL[calc.mode] || calc.mode],
         ['Skema penghasilan usaha / pekerjaan bebas', schemeLabels.length ? schemeLabels.join(', ') : 'Tidak ada'],
         ['Bukti potong aktif', `${bupotNonFinal.length} non-final, ${bupotFinalRows.length} final`],
-        ['Penghasilan final Pasal 4(2) & lainnya', `${(calc.otherFinalRows || []).length} sumber (Lampiran 1770-III)`],
+        ['Penghasilan final Pasal 4(2) & lainnya', `${(calc.otherFinalRows || []).length} sumber (Lampiran 2A)`],
         ['Kredit pajak mandiri & luar negeri', `${calc.activeCreditsH.length + calc.activeCreditsW.length} kartu Lampiran 1E, ${calc.activeForeignH.length + calc.activeForeignW.length} sumber Lampiran 2C`],
       ];
       blocks.push({
@@ -10163,11 +10163,11 @@
         });
         blocks.push({
           kind: 'table',
-          title: 'C.2 Bukti Potong dengan Pajak Final (Lampiran Penghasilan Final)',
+          title: 'C.2 Bukti Potong dengan Pajak Final (Lampiran 2A)',
           head: ['Jenis', 'Nama / Instansi', 'Pemilik', 'Bruto', 'PPh Final'],
           num: [3, 4],
           rows: rowsC2,
-          note: '<div class="rp-note">PPh 21 Final (pesangon, manfaat pensiun, THT/TJHT) dan PPh Pasal 26 (BPNR/BP26) bersifat final: tidak digabung ke PKP Pasal 17, tidak dapat dikreditkan, dan dilaporkan pada Lampiran Penghasilan Final.</div>',
+          note: '<div class="rp-note">PPh 21 Final (pesangon, manfaat pensiun, THT/TJHT) dan PPh Pasal 26 (BPNR/BP26) bersifat final: tidak digabung ke PKP Pasal 17, tidak dapat dikreditkan, dan dilaporkan pada Lampiran 2 Bagian A (Penghasilan Final).</div>',
         });
       }
 
@@ -10250,7 +10250,7 @@
           : '';
         blocks.push({
           kind: 'table',
-          title: 'C.5 Penghasilan Dikenakan PPh Final Pasal 4(2) & Lainnya (Lampiran 1770-III)',
+          title: 'C.5 Penghasilan Dikenakan PPh Final Pasal 4(2) & Lainnya (Lampiran 2A)',
           head: ['Jenis', 'Keterangan / Sumber', 'Pemilik', 'DPP / Bruto', 'Tarif', 'PPh Final'],
           num: [3, 4, 5],
           rows: rowsC5Final,
@@ -10388,7 +10388,7 @@
         num: [1],
         rows: rowsD,
         note: calc.mode === 'KK_FINAL'
-          ? `<div class="rp-note">Penghasilan istri bersifat final: neto ${formatRp(calc.netoW)} dengan PPh dipotong ${formatRp(calc.pphW)}, dilaporkan pada Lampiran Penghasilan Final SPT suami dan tidak mengurangi PKP.</div>`
+          ? `<div class="rp-note">Penghasilan istri bersifat final: neto ${formatRp(calc.netoW)} dengan PPh dipotong ${formatRp(calc.pphW)}, dilaporkan pada Lampiran 2A (Penghasilan Final) SPT suami dan tidak mengurangi PKP.</div>`
           : '',
       });
 
@@ -10464,7 +10464,7 @@
           head: null,
           num: [],
           rows: rowsG.map(([k, v]) => ({ cells: [reportEscape(k), reportEscape(v)] })),
-          note: '<div class="rp-note">Angsuran disetor paling lambat tanggal 15 bulan berikutnya dengan kode KAP 411125, KJS 100. Dasar perhitungan 1/12 tidak dikurangi angsuran PPh 25 dan pokok STP tahun berjalan, serta mengasumsikan seluruh penghasilan bersifat teratur (penghasilan tidak teratur seperti hadiah, pengalihan harta, atau honorarium insidental dikeluarkan terlebih dahulu). Untuk WP OPPT, setoran aktual sebesar 0,75% dari omzet bulanan tiap tempat usaha menggantikan skema 1/12 atas usaha OPPT tersebut (Pasal 234 PMK 81/2024).</div>',
+          note: `<div class="rp-note">Angsuran disetor paling lambat tanggal 15 bulan berikutnya dengan kode KAP 411125, KJS 100${pph25.opptMonthly > 0 ? ' (atau KJS 101 untuk WP OPPT)' : ''}. Dasar perhitungan 1/12 tidak dikurangi angsuran PPh 25 dan pokok STP tahun berjalan, serta mengasumsikan seluruh penghasilan bersifat teratur (penghasilan tidak teratur seperti hadiah, pengalihan harta, atau honorarium insidental dikeluarkan terlebih dahulu). Untuk WP OPPT, setoran aktual sebesar 0,75% dari omzet bulanan tiap tempat usaha menggantikan skema 1/12 atas usaha OPPT tersebut (Pasal 234 PMK 81/2024).</div>`,
         });
       }
 
@@ -10550,7 +10550,7 @@
             <li>NPPN mengacu PER-17/PJ/2015 (persentase norma per KLU dan zona wilayah); Pembukuan wajib saat peredaran bruto gabungan mencapai Rp 4,8 miliar.</li>
             <li>PTKP, Biaya Jabatan 5% (maks. Rp 500.000 per bulan), dan DPP 50% bukan pegawai per masa (non-kumulatif) mengacu PMK 101/PMK.010/2016 dan PMK 168/2023; PPh 21 Final Pesangon dan Manfaat Pensiun/THT/JHT mengacu Pasal 4 dan Pasal 5 PP 68/2009.</li>
             <li>Kredit pajak luar negeri per negara mengacu Pasal 24 UU PPh dan Pasal 6 ayat 3 PMK 192/PMK.03/2018; PPh Pasal 22 PMSE/marketplace 0,5% mengacu PMK 37/2025; angsuran PPh Pasal 25 mengacu Pasal 25 UU PPh dan Pasal 234 PMK 81/2024.</li>
-            <li>Penyampaian SPT dilakukan melalui Coretax DJP (PER-11/PJ/2025). Verifikasi kembali seluruh angka dengan bukti potong, catatan keuangan, dan bukti setor sebelum melaporkan SPT.</li>
+            <li>Penyampaian SPT dilakukan melalui Coretax DJP (PER-11/PJ/2025) dan pembayaran kurang bayar dapat menggunakan kode billing atau Deposit Pajak (KAP 411618, KJS 100). Verifikasi kembali seluruh angka dengan bukti potong, catatan keuangan, dan bukti setor sebelum melaporkan SPT.</li>
           </ul>
         `,
       });

@@ -17,7 +17,7 @@ Live demo: https://spt-op.pages.dev
    - Dua mode input: **Input Langsung** (neto & PPh) dan **Dari Gaji Bruto** (otomatis menghitung Biaya Jabatan 5% maks. Rp 500 rb/bulan serta pengurang iuran pensiun/JHT/JP untuk BPA1/BPA2/TER, DPP 50% × bruto per masa non-kumulatif untuk BP21 tidak final, tarif Pasal 4 PP 68/2009 untuk BP21 Pesangon, tarif Pasal 5 PP 68/2009 untuk BP21 Manfaat Pensiun/THT/JHT, atau tarif PPh 26 20% untuk BPNR/BP26).
    - Mencegah penghitungan ganda apabila kartu bulanan `TER` dan kartu tahunan `BPA1`/`BPA2` dari pemberi kerja yang sama diisi bersamaan.
    - Pilihan eksplisit sumber penghasilan istri pada tab Istri status `KK` (otomatis, 1 pemberi kerja saja, atau lebih dari 1 pemberi kerja/usaha) disertai deteksi bentrok data.
-   - Perlakuan per jenis: penghasilan tidak final (BPA1/BPA2/TER/BP21 non-final/BPPU/Digunggung/Unggah Dokumen/Penyetoran Sendiri) digabung ke neto SPT dan PPh-nya dikreditkan (Penyetoran Sendiri hanya menambah kredit, tanpa menambah neto); **BP21 final, BPNR, dan BP26 bersifat final**, tidak digabung ke PKP Pasal 17, tidak dikreditkan, dan dilaporkan pada kartu ringkasan Lampiran Penghasilan Final.
+   - Perlakuan per jenis: penghasilan tidak final (BPA1/BPA2/TER/BP21 non-final/BPPU/Digunggung/Unggah Dokumen/Penyetoran Sendiri) digabung ke neto SPT dan PPh-nya dikreditkan (Penyetoran Sendiri hanya menambah kredit, tanpa menambah neto); **BP21 final, BPNR, dan BP26 bersifat final**, tidak digabung ke PKP Pasal 17, tidak dikreditkan, dan dilaporkan pada kartu ringkasan Lampiran 2A (Penghasilan Final).
    - Kunci jenis lama (`1721-A1/A2/VI/VII`) tetap terbaca lewat migrasi otomatis saat memuat data tersimpan.
 
 3. **Menu Usaha & Pekerjaan Bebas**
@@ -27,12 +27,12 @@ Live demo: https://spt-op.pages.dev
    - Input omzet tahunan cepat atau rincian 12 bulan (Jan-Des).
 
 4. **Menu Kredit Pajak (Pasal 28 UU PPh & Coretax)**
-   - Ringkasan kredit pajak terintegrasi dari menu Karyawan, Usaha/Bebas, dan input mandiri (mencegah input ganda).
+   - Ringkasan kredit pajak terintegrasi dari menu Bukti Potong, Usaha/Bebas, dan input mandiri (mencegah input ganda).
    - **Bukti Potong / Pungut Pihak Lain (Lampiran 1E):** PPh 21 Non-Final (nominal atau estimasi 50% bruto), PPh 22, PPh 23, PPh 26 ayat (5), PPh DTP Non-Final, dan PPh 15 Non-Final, dengan opsi penambahan penghasilan neto terkait bila belum diinput di menu lain.
    - **Kredit Pajak Luar Negeri / PPh Pasal 24 (Lampiran 2C):** Perhitungan otomatis batas maksimum KPLN per sumber/negara sesuai PMK 192/PMK.03/2018.
    - **PPh Dibayar Sendiri (Induk 10b-10d):** Angsuran PPh Pasal 25 (tahunan atau 12 bulan), Pokok Pajak STP PPh Pasal 25 (tanpa sanksi bunga/denda), dan penyesuaian pengembalian/pengurangan KPLN (Pasal 24 ayat 5).
 
-5. **Menu PPh Final (Pasal 4 ayat 2 & Lampiran 1770-III)**
+5. **Menu PPh Final (Pasal 4 ayat 2 & Lampiran 2 Bagian A)**
    - Mendukung input penghasilan bersifat final terpisah: Bunga Deposito/Tabungan/SBI (20%), Sewa Tanah/Bangunan (10%), Penjualan Saham di BEI (0,1% dari nilai transaksi bruto), Pengalihan Tanah & Bangunan (2,5%), Bunga Obligasi (10%), Dividen OP DN non-bebas PPh (10%), Jasa Konstruksi, Hadiah Undian (25%), Aset Kripto/P2P, dan Final Lainnya.
    - Dua mode hitung pajak: otomatis berdasarkan persentase tarif (dapat disesuaikan) atau input nominal PPh langsung, serta opsi setor sendiri vs sudah dipotong pihak lain.
    - Penghasilan final tidak masuk ke PKP Pasal 17, pajaknya tidak dikreditkan, dan tidak menggugurkan status final istri 1 pemberi kerja pada status `KK`.
@@ -44,7 +44,7 @@ Live demo: https://spt-op.pages.dev
 
 7. **Laporan Simulasi (Cetak / Simpan PDF)**
    - Tombol **Cetak PDF** membuka pratinjau dokumen A4 terpisah, bukan mencetak tampilan halaman aplikasi.
-   - Isi laporan: kop + nomor dokumen + tanggal simulasi, banner status akhir (Kurang Bayar / Lebih Bayar / Nihil beserta kode billing), lalu bagian bernomor: **A** Identitas & Status Perpajakan, **B** Ringkasan Hasil, **C** Rincian Sumber Penghasilan (C.1 bukti potong non-final, C.2 bukti potong final, C.3 usaha & pekerjaan bebas non-final, C.4 PPh Final UMKM 0,5%, C.5 penghasilan final Pasal 4(2) & lainnya Lampiran 1770-III, C.6 kredit pajak mandiri Lampiran 1E, C.7 kredit pajak luar negeri Lampiran 2C, C.8 PPh dibayar sendiri Induk 10b-10d), **D** Kertas Kerja Perhitungan SPT, **E** Rincian Lapisan Tarif Pasal 17, **F** Rekapitulasi Kredit Pajak, **G** Estimasi Angsuran PPh Pasal 25 tahun berikutnya (termasuk alternatif WP OPPT), **H** Lembar Penghitungan Proporsional PH/MT, **I** Perbandingan skema Final 0,5% vs NPPN, **J** Perbandingan status KK vs PH/MT, **K** Catatan, Dasar Hukum & Disclaimer.
+   - Isi laporan: kop + nomor dokumen + tanggal simulasi, banner status akhir (Kurang Bayar / Lebih Bayar / Nihil beserta kode billing), lalu bagian bernomor: **A** Identitas & Status Perpajakan, **B** Ringkasan Hasil, **C** Rincian Sumber Penghasilan (C.1 bukti potong non-final, C.2 bukti potong final, C.3 usaha & pekerjaan bebas non-final, C.4 PPh Final UMKM 0,5%, C.5 penghasilan final Pasal 4(2) & lainnya Lampiran 2A, C.6 kredit pajak mandiri Lampiran 1E, C.7 kredit pajak luar negeri Lampiran 2C, C.8 PPh dibayar sendiri Induk 10b-10d), **D** Kertas Kerja Perhitungan SPT, **E** Rincian Lapisan Tarif Pasal 17, **F** Rekapitulasi Kredit Pajak, **G** Estimasi Angsuran PPh Pasal 25 tahun berikutnya (termasuk alternatif WP OPPT), **H** Lembar Penghitungan Proporsional PH/MT, **I** Perbandingan skema Final 0,5% vs NPPN, **J** Perbandingan status KK vs PH/MT, **K** Catatan, Dasar Hukum & Disclaimer.
    - Paginasi dihitung dari tinggi blok nyata: tabel panjang terpotong rapi dengan header berulang dan label "(lanjutan)", dan setiap halaman memuat footer `Halaman X dari N`.
    - Mode cetak hanya mengeluarkan dokumen laporan, sehingga elemen antarmuka aplikasi (header, tombol, toast) tidak ikut tercetak.
    - Alur simpan: buka pratinjau, tekan **Cetak / Simpan PDF**, lalu pilih tujuan **Simpan sebagai PDF** di dialog cetak browser (juga berfungsi di Android/iOS).

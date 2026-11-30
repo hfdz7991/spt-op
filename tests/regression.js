@@ -294,7 +294,7 @@ biz('husband', 'usaha', 'pembukuan', 500e6, { costMode: 'biaya', costYear: 400e6
 const scCmp = computeSchemeComparison(evaluateScenario(), 50);
 ok('P3.3 note tetap memuat kesimpulan perbandingan + catatan Pembukuan', scCmp && scCmp.note.includes('lebih hemat') && scCmp.note.includes('Pembukuan'));
 
-// P4: Form PPh Final Pasal 4(2) & Lainnya (Lampiran 1770-III) tidak memengaruhi PKP/kredit/KK_FINAL
+// P4: Form PPh Final Pasal 4(2) & Lainnya (Lampiran 2 Bagian A) tidak memengaruhi PKP/kredit/KK_FINAL
 reset('KK');
 bp('husband', 'BPA1', 150e6, 7e6);
 bp('wife', 'BPA1', 100e6, 2e6);
