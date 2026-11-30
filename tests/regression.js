@@ -200,6 +200,100 @@ eq('PPh 24 cap PMK 192/2018', c.creditDetailH.pph24, 5445205);
 // PPh 25 tahun berikutnya tidak dikurangi PPh 25 dibayar sendiri tahun berjalan: (15.900.000 - 5.445.205) / 12 = 871233
 eq('PPh 25 tahun berikutnya tidak dikurangi 10b', p25.monthly, 871233);
 
+// 9. Perbaikan P1-P3 (Regulasi & Bug Audit)
+// P1.2: familyTotalTax pada KK_FINAL mencakup PPh 21 Final istri
+reset('KK');
+bp('husband', 'BPA1', 100e6, 2075000);
+bp('wife', 'BPA1', 60e6, 300000);
+const cmpP12 = computeStatusComparison(evaluateScenario());
+eq('P1.2 KK_FINAL familyTotalTax mencakup PPh 21 istri', cmpP12.simKK.familyTotalTax, 2375000);
+eq('P1.2 PH familyTotalTax sama dengan KK_FINAL', cmpP12.simPH.familyTotalTax, 2375000);
+eq('P1.2 selisih KK_FINAL vs PH = 0', cmpP12.diffTax, 0);
+
+// P1.3: PTKP K/I tidak diberikan di KK_MERGED saat suami tanpa neto non-final
+reset('KK');
+biz('husband', 'usaha', 'final', 600e6);
+bp('wife', 'BPA1', 50e6, 0, { name: 'PT A' });
+bp('wife', 'BPA1', 50e6, 0, { name: 'PT B' });
+c = evaluateScenario();
+eq('P1.3 KK_MERGED suami tanpa neto non-final -> mode KK_MERGED', c.mode, 'KK_MERGED');
+eq('P1.3 KK_MERGED suami tanpa neto non-final -> PTKP K/0', c.ptkp.code, 'K/0');
+eq('P1.3 PTKP K/0 amount 58.500.000', c.ptkp.amount, 58500000);
+
+// P2.1: Pemisahan tarif BP21F Pesangon vs Manfaat Pensiun/THT/JHT (PP 68/2009)
+reset('TK');
+bp('husband', 'BP21F', 0, 0, { mode: 'bruto', brutoPerMonth: 200e6 });
+eq('P2.1 Pesangon 200 jt -> 17.500.000', evaluateScenario().bupotFinalTax, 17500000);
+
+reset('TK');
+bp('husband', 'BP21F_PENSIUN', 0, 0, { mode: 'bruto', brutoPerMonth: 200e6 });
+eq('P2.1 Manfaat Pensiun/JHT 200 jt -> 7.500.000', evaluateScenario().bupotFinalTax, 7500000);
+
+// P2.2: BP21 Bukan Pegawai non-kumulatif per masa (PMK 168/2023)
+reset('TK');
+bp('husband', 'BP21', 0, 0, { mode: 'bruto', brutoPerMonth: 15e6, months: 12 });
+c = evaluateScenario();
+eq('P2.2 BP21 bruto 15jt x 12 -> neto DPP 90jt', c.netoForTax, 90000000);
+eq('P2.2 BP21 non-kumulatif PPh 21 = 4.500.000', c.kredit, 4500000);
+
+// P2.3: DIGUNG 0,5% (PMK 37/2025)
+reset('TK');
+bp('husband', 'DIGUNG', 0, 0, { mode: 'bruto', brutoPerMonth: 100e6 });
+c = evaluateScenario();
+eq('P2.3 DIGUNG 100jt -> estimasi PPh 0,5% = 500.000', c.kredit, 500000);
+
+// P2.4: Agregasi PPh Pasal 24 per negara (PMK 192/2018)
+reset('TK');
+bp('husband', 'BPA1', 300e6, 0);
+state.foreignCredits.push({ ...createEmptyForeignCredit('husband'), country: 'Singapura', incomeType: 'dividen', netoLn: 100e6, taxPaidLn: 25e6 });
+state.foreignCredits.push({ ...createEmptyForeignCredit('husband'), country: 'singapura ', incomeType: 'bunga', netoLn: 100e6, taxPaidLn: 5e6 });
+c = evaluateScenario();
+// Total Neto = 500jt, PTKP 54jt -> PKP = 446jt
+// PPh Terutang = 60jt*5% + 190jt*15% + 196jt*25% = 3jt + 28.5jt + 49jt = 80.5jt
+// Batas negara Singapura = round(200/446 * 80.5jt) = 36.098.655 > total pajak LN 30jt -> diakui penuh 30jt!
+// (Sebelumnya per-kartu: dividen 100/446*80.5jt = 18.049.327 + bunga 5jt = 23.049.327, salah!)
+eq('P2.4 PPh 24 agregasi Singapura diakui penuh 30jt', c.creditDetailH.pph24, 30000000);
+
+// P2.5: Kerugian usaha dalam negeri pembukuan (horizontal set-off)
+reset('TK');
+bp('husband', 'BPA1', 200e6, 0);
+biz('husband', 'usaha', 'pembukuan', 100e6, { costMode: 'biaya', costYear: 150e6 });
+c = evaluateScenario();
+eq('P2.5 rugi pembukuan -50jt mengurangi neto DN -> 150jt', c.netoForTax, 150000000);
+
+reset('TK');
+bp('husband', 'BPA1', 200e6, 0);
+biz('husband', 'usaha', 'pembukuan', 0, { costMode: 'neto', netoYear: 40e6, isLoss: true });
+c = evaluateScenario();
+eq('P2.5 rugi fiskal langsung -40jt mengurangi neto DN -> 160jt', c.netoForTax, 160000000);
+
+// P2.6: Presisi uji batas Rp 4,8 Miliar (> vs >= dan pemisahan pekerjaan bebas)
+reset('TK');
+biz('husband', 'usaha', 'final', 4.8e9);
+let bizInfo = getAggregateBizInfo();
+eq('P2.6 UMKM tepat 4,8M -> overUmkmLimit false', bizInfo.overUmkmLimit, false);
+eq('P2.6 UMKM tepat 4,8M -> buildGuardrailHtml kosong (tidak error)', buildGuardrailHtml(bizInfo), '');
+
+reset('TK');
+biz('husband', 'bebas', 'nppn', 4.8e9);
+bizInfo = getAggregateBizInfo();
+eq('P2.6 NPPN tepat 4,8M -> overNppnLimit true', bizInfo.overNppnLimit, true);
+ok('P2.6 NPPN tepat 4,8M -> muncul alert wajib pembukuan', buildGuardrailHtml(bizInfo).includes('wajib menyelenggarakan Pembukuan'));
+
+reset('TK');
+biz('husband', 'usaha', 'final', 4e9);
+biz('husband', 'bebas', 'nppn', 1e9);
+bizInfo = getAggregateBizInfo();
+eq('P2.6 UMKM 4M + Bebas NPPN 1M -> grossUsahaOnly 4M (overUmkmLimit false)', bizInfo.overUmkmLimit, false);
+eq('P2.6 UMKM 4M + Bebas NPPN 1M -> grossTotal 5M (overNppnLimit true)', bizInfo.overNppnLimit, true);
+
+// P3.3: computeSchemeComparison menggabungkan catatan hasPembukuan tanpa menimpa kesimpulan
+reset('TK');
+biz('husband', 'usaha', 'final', 1e9);
+biz('husband', 'usaha', 'pembukuan', 500e6, { costMode: 'biaya', costYear: 400e6 });
+const scCmp = computeSchemeComparison(evaluateScenario(), 50);
+ok('P3.3 note tetap memuat kesimpulan perbandingan + catatan Pembukuan', scCmp && scCmp.note.includes('lebih hemat') && scCmp.note.includes('Pembukuan'));
+
 R.forEach(r => console.log((r[3] ? 'LULUS ' : 'GAGAL ') + r[0] + '  (hasil=' + r[1] + ', harapan=' + r[2] + ')'));
 const passed = R.filter(r => r[3]).length;
 console.log('\\n' + passed + '/' + R.length + ' lulus');

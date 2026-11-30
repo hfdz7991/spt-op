@@ -4426,16 +4426,16 @@
         </div>
 
         <div class="legal-point">
-          <div class="legal-point-title">4. PMK No. 101/PMK.010/2016 &amp; PMK No. 168 Tahun 2023 (PTKP &amp; PPh Pasal 21)</div>
+          <div class="legal-point-title">4. PMK No. 101/PMK.010/2016, PMK No. 168 Tahun 2023 &amp; PP No. 68 Tahun 2009 (PTKP &amp; PPh Pasal 21)</div>
           <div>
-            PTKP OP <strong>Rp 54.000.000</strong>; tambahan Kawin <strong>Rp 4.500.000</strong>; tambahan per tanggungan (maks. 3) <strong>Rp 4.500.000</strong>; tambahan istri digabung (K/I) <strong>Rp 54.000.000</strong>. Biaya Jabatan pegawai tetap <strong>5% dari bruto</strong> maks. Rp 500.000/bulan (Rp 6.000.000/tahun), ditambah pengurang iuran pensiun, THT, atau JHT/JP yang dibayar pegawai melalui pemberi kerja. Untuk <strong>Bukan Pegawai</strong> (pekerjaan bebas/tenaga ahli), DPP PPh Pasal 21 adalah <strong>50% dari penghasilan bruto</strong> dikalikan tarif Pasal 17.
+            PTKP OP <strong>Rp 54.000.000</strong>; tambahan Kawin <strong>Rp 4.500.000</strong>; tambahan per tanggungan (maks. 3) <strong>Rp 4.500.000</strong>; tambahan istri digabung (K/I, jika suami-istri sama-sama berpenghasilan non-final) <strong>Rp 54.000.000</strong>. Biaya Jabatan pegawai tetap <strong>5% dari bruto</strong> maks. Rp 500.000/bulan (Rp 6.000.000/tahun), ditambah pengurang iuran pensiun, THT, atau JHT/JP yang dibayar pegawai melalui pemberi kerja. Untuk <strong>Bukan Pegawai</strong>, DPP PPh Pasal 21 adalah <strong>50% dari penghasilan bruto per masa</strong> (non-kumulatif, PMK 168/2023) dikalikan tarif Pasal 17. Uang Pesangon final memakai tarif 0%/5%/15%/25% (Pasal 4 PP 68/2009), sedangkan Manfaat Pensiun/THT/JHT sekaligus memakai 0%/5% (Pasal 5 PP 68/2009).
           </div>
         </div>
 
         <div class="legal-point">
-          <div class="legal-point-title">5. Pasal 24 &amp; Pasal 28 UU PPh, PMK No. 192/PMK.03/2018 &amp; PER-11/PJ/2025 (Kredit Pajak)</div>
+          <div class="legal-point-title">5. Pasal 24 &amp; Pasal 28 UU PPh, PMK No. 192/PMK.03/2018, PMK No. 37 Tahun 2025 &amp; PER-11/PJ/2025 (Kredit Pajak)</div>
           <div>
-            Kredit pajak yang dapat mengurangi PPh Terutang meliputi <strong>PPh Pasal 21</strong> (non-final), <strong>PPh Pasal 22</strong> (non-final, misal impor, bendaharawan, emas batangan 0,25%), <strong>PPh Pasal 23</strong> (dividen non-final, bunga, royalti, sewa harta, hadiah, jasa), <strong>PPh Pasal 24</strong> (Kredit Pajak Luar Negeri dengan batas maksimum per negara sebesar <em>(Penghasilan Neto LN ÷ PKP) × PPh Terutang</em>, paling tinggi sebesar PPh Terutang), <strong>PPh Pasal 26 ayat (5)</strong>, <strong>PPh DTP non-final</strong>, serta <strong>Angsuran PPh Pasal 25</strong> dan <strong>Pokok Pajak STP PPh Pasal 25</strong> (tidak termasuk sanksi bunga/denda). PPh yang bersifat final tidak dapat dikreditkan. Pengembalian/pengurangan kredit pajak luar negeri tahun sebelumnya (Pasal 24 ayat 5) menambah PPh yang harus dibayar pada tahun berjalan.
+            Kredit pajak yang dapat mengurangi PPh Terutang meliputi <strong>PPh Pasal 21</strong> (non-final), <strong>PPh Pasal 22</strong> (non-final, misal impor, bendaharawan, emas batangan 0,25%, atau pemungutan marketplace 0,5% sesuai PMK 37/2025 bagi WP bertarif umum), <strong>PPh Pasal 23</strong> (dividen non-final, bunga, royalti, sewa harta, hadiah, jasa), <strong>PPh Pasal 24</strong> (Kredit Pajak Luar Negeri dengan batas maksimum gabungan per negara sebesar <em>(Jumlah Neto LN Negara ÷ PKP) × PPh Terutang</em>, paling tinggi sebesar PPh Terutang), <strong>PPh Pasal 26 ayat (5)</strong>, <strong>PPh DTP non-final</strong>, serta <strong>Angsuran PPh Pasal 25</strong> dan <strong>Pokok Pajak STP PPh Pasal 25</strong> (tidak termasuk sanksi bunga/denda). PPh yang bersifat final tidak dapat dikreditkan. Pengembalian/pengurangan kredit pajak luar negeri tahun sebelumnya (Pasal 24 ayat 5) menambah PPh yang harus dibayar pada tahun berjalan.
           </div>
         </div>
 
@@ -4660,11 +4660,11 @@
         short: 'Digunggung',
         label: 'Pemotongan Secara Digunggung',
         mode: 'netopenuh',
-        rate: 0.0025,
+        rate: 0.005,
         netoLabel: 'Penghasilan Neto Setahun (Rp)',
         pphLabel: 'PPh Digunggung yang Dipotong (Rp)',
         brutoLabel: 'Penghasilan Bruto (Rp)',
-        hint: 'Pemotongan/pemungutan secara digunggung oleh pemungut tertentu (mis. marketplace e-commerce atas penjualan). Neto digabung dan PPh yang dipungut dikreditkan. Estimasi otomatis 0,25% — sesuaikan lewat Input Langsung bila berbeda.',
+        hint: 'Pemotongan/pemungutan secara digunggung (mis. marketplace PMSE PPh Pasal 22 sebesar 0,5% sesuai PMK 37/2025, dikecualikan bagi OP beromzet ≤ Rp 500 jt dengan surat pernyataan). Untuk pedagang marketplace e-commerce, omzet penjualan sebaiknya diinput lewat menu Usaha &amp; Bebas (pilih Final UMKM 0,5% dan isi pungutan ke PPh Final Telah Disetor/Dipotong, atau pilih NPPN/Pembukuan dan isi pungutan ke PPh Pasal 22) agar neto SPT tidak dihitung 100% dari omzet.',
       },
       {
         key: 'BP21',
@@ -4674,17 +4674,27 @@
         netoLabel: 'Penghasilan Neto Setahun (Rp)',
         pphLabel: 'PPh Pasal 21 Telah Dipotong (Rp)',
         brutoLabel: 'Penghasilan Bruto / Bulan (Rp)',
-        hint: 'Bukan pegawai / pegawai tidak tetap / tenaga ahli: DPP = 50% × penghasilan bruto (PMK 168/2023), tanpa Biaya Jabatan & tanpa pengurang PTKP. Neto digabung & PPh 21 dikreditkan.',
+        hint: 'Bukan pegawai / pegawai tidak tetap / tenaga ahli: DPP = 50% × penghasilan bruto per masa (non-kumulatif sesuai PMK 168/2023), tanpa Biaya Jabatan &amp; tanpa pengurang PTKP. Untuk pekerja bebas yang memakai NPPN atau Pembukuan, input penghasilan cukup di menu Usaha &amp; Bebas agar tidak ganda.',
       },
       {
         key: 'BP21F',
-        short: 'BP21 · Final',
-        label: 'BP21 — Bukti Pemotongan Final (Pesangon / Manfaat Pensiun / THT-TJHT)',
+        short: 'BP21 · Pesangon',
+        label: 'BP21 — Bukti Pemotongan Final Uang Pesangon (PP 68/2009 Ps. 4)',
         mode: 'final',
-        netoLabel: 'Jumlah Pesangon / Manfaat Pensiun Bruto (Rp)',
+        netoLabel: 'Jumlah Uang Pesangon Bruto (Rp)',
         pphLabel: 'PPh Pasal 21 Final Telah Dipotong (Rp)',
-        brutoLabel: 'Jumlah Pesangon / Manfaat Pensiun Bruto (Rp)',
-        hint: 'PPh 21 bersifat FINAL (PP 68/2009). Penghasilan tidak digabung ke penghasilan neto SPT dan PPh 21 tidak dapat dikreditkan; dilaporkan pada Lampiran Penghasilan Final.',
+        brutoLabel: 'Jumlah Uang Pesangon Bruto (Rp)',
+        hint: 'PPh 21 bersifat FINAL atas Uang Pesangon (PP 68/2009 Ps. 4: 0% s.d. 50 jt, 5% >50–100 jt, 15% >100–500 jt, 25% >500 jt). Penghasilan tidak digabung ke neto SPT dan tidak dapat dikreditkan; dilaporkan pada Lampiran Penghasilan Final.',
+      },
+      {
+        key: 'BP21F_PENSIUN',
+        short: 'BP21 · Pensiun/JHT',
+        label: 'BP21 — Bukti Pemotongan Final Manfaat Pensiun / THT / JHT (PP 68/2009 Ps. 5)',
+        mode: 'finalpensiun',
+        netoLabel: 'Jumlah Manfaat Pensiun / THT / JHT Bruto (Rp)',
+        pphLabel: 'PPh Pasal 21 Final Telah Dipotong (Rp)',
+        brutoLabel: 'Jumlah Manfaat Pensiun / THT / JHT Bruto (Rp)',
+        hint: 'PPh 21 bersifat FINAL atas Uang Manfaat Pensiun, THT, atau JHT dibayar sekaligus (PP 68/2009 Ps. 5: 0% s.d. 50 jt, 5% >50 jt). Penghasilan tidak digabung ke neto SPT dan tidak dapat dikreditkan; dilaporkan pada Lampiran Penghasilan Final.',
       },
       {
         key: 'BP26',
@@ -4740,12 +4750,18 @@
       },
     ];
 
-    // Tarif PPh 21 Final atas pesangon/manfaat pensiun dibayar sekaligus (PP 68/2009).
+    // Tarif PPh 21 Final atas uang pesangon dibayar sekaligus (Pasal 4 PP 68/2009).
     const PESANGON_BRACKETS = [
       { limit: 50000000, rate: 0 },
       { limit: 100000000, rate: 0.05 },
       { limit: 500000000, rate: 0.15 },
       { limit: Infinity, rate: 0.25 },
+    ];
+
+    // Tarif PPh 21 Final atas manfaat pensiun, THT, atau JHT dibayar sekaligus (Pasal 5 PP 68/2009).
+    const PENSIUN_FINAL_BRACKETS = [
+      { limit: 50000000, rate: 0 },
+      { limit: Infinity, rate: 0.05 },
     ];
 
     const FOREIGN_INCOME_TYPES = [
@@ -4831,6 +4847,7 @@
         costMode: 'biaya',        // 'biaya' | 'neto'
         costYear: 0,
         netoYear: 0,
+        isLoss: false,
         // NPPN
         klu: 'konsultan',
         zone: 'utama',
@@ -4886,7 +4903,7 @@
     }
 
     function isFinalMode(mode) {
-      return mode === 'final' || mode === 'finalmanual';
+      return mode === 'final' || mode === 'finalpensiun' || mode === 'finalmanual';
     }
 
     /** Mode yang memakai satu input bruto total (tanpa kolom bulan & THR). */
@@ -4898,15 +4915,11 @@
       return isFinalMode(getBupotMeta(b.bupotType).mode);
     }
 
-    /**
-     * PPh 21 Final atas pesangon / manfaat pensiun dibayar sekaligus (PP 68/2009):
-     * 0% s.d. Rp 50 jt · 5% (>50-100 jt) · 15% (>100-500 jt) · 25% (>500 jt).
-     */
-    function computePesangonFinalTax(bruto) {
+    function computeBracketFinalTax(bruto, brackets) {
       const total = Math.max(0, Number(bruto) || 0);
       let tax = 0;
       let lower = 0;
-      for (const br of PESANGON_BRACKETS) {
+      for (const br of brackets) {
         const upper = Math.min(total, br.limit);
         if (upper > lower) tax += (upper - lower) * br.rate;
         lower = br.limit;
@@ -4915,9 +4928,27 @@
       return Math.round(tax);
     }
 
-    function estimatePph21BukanPegawai(bruto) {
-      const dpp = Math.round(Math.max(0, Number(bruto) || 0) * UMKM.BUKAN_PEGAWAI_DPP);
-      return calcProgressiveTax(roundPKP(dpp)).totalTax;
+    /**
+     * PPh 21 Final atas uang pesangon dibayar sekaligus (Pasal 4 PP 68/2009):
+     * 0% s.d. Rp 50 jt · 5% (>50-100 jt) · 15% (>100-500 jt) · 25% (>500 jt).
+     */
+    function computePesangonFinalTax(bruto) {
+      return computeBracketFinalTax(bruto, PESANGON_BRACKETS);
+    }
+
+    /**
+     * PPh 21 Final atas manfaat pensiun, THT, atau JHT dibayar sekaligus (Pasal 5 PP 68/2009):
+     * 0% s.d. Rp 50 jt · 5% (>50 jt).
+     */
+    function computePensiunFinalTax(bruto) {
+      return computeBracketFinalTax(bruto, PENSIUN_FINAL_BRACKETS);
+    }
+
+    function estimatePph21BukanPegawai(bruto, payments = 1) {
+      const count = Math.max(1, Math.floor(Number(payments) || 1));
+      const perPayment = Math.max(0, Number(bruto) || 0) / count;
+      const dppPerPayment = roundPKP(Math.round(perPayment * UMKM.BUKAN_PEGAWAI_DPP));
+      return calcProgressiveTax(dppPerPayment).totalTax * count;
     }
 
     function taxCreditAmount(c) {
@@ -4991,9 +5022,12 @@
       if (b.scheme === 'nppn') {
         return Math.round(gross * (getBusinessNormaPct(b) / 100));
       }
-      // Pembukuan
-      if (b.costMode === 'neto') return Math.max(0, Number(b.netoYear) || 0);
-      return Math.max(0, gross - Math.max(0, Number(b.costYear) || 0));
+      // Pembukuan: rugi fiskal dalam negeri boleh mengompensasi penghasilan DN lain pada tahun yang sama
+      if (b.costMode === 'neto') {
+        const val = Math.max(0, Number(b.netoYear) || 0);
+        return b.isLoss ? -val : val;
+      }
+      return gross - Math.max(0, Number(b.costYear) || 0);
     }
 
     function businessPph21Bp(b) {
@@ -5012,7 +5046,8 @@
 
     function businessIsActive(b) {
       if (businessGross(b) > 0) return true;
-      if (businessNeto(b) > 0) return true;
+      if (businessNeto(b) !== 0) return true;
+      if (b.scheme === 'pembukuan' && b.costMode === 'biaya' && Math.max(0, Number(b.costYear) || 0) > 0) return true;
       if (businessCreditOther(b) > 0) return true;
       if (Math.max(0, Number(b.pph25) || 0) > 0) return true;
       if (Math.max(0, Number(b.finalPaid) || 0) > 0) return true;
@@ -5190,9 +5225,9 @@
           };
         }
 
-        // 1721-VII: PPh 21 FINAL pesangon/manfaat pensiun (PP 68/2009).
+        // BP21 Final: PPh 21 FINAL pesangon (PP 68/2009 Ps. 4) atau manfaat pensiun/THT/JHT (PP 68/2009 Ps. 5).
         // Penghasilan final TIDAK digabung ke neto SPT dan PPh-nya TIDAK dikreditkan.
-        if (meta.mode === 'final') {
+        if (meta.mode === 'final' || meta.mode === 'finalpensiun') {
           return {
             isActive: true,
             isFinal: true,
@@ -5200,7 +5235,9 @@
             short: meta.short,
             neto: 0,
             pph: 0,
-            pphFinal: computePesangonFinalTax(totalBruto),
+            pphFinal: meta.mode === 'finalpensiun'
+              ? computePensiunFinalTax(totalBruto)
+              : computePesangonFinalTax(totalBruto),
             totalBruto,
             biayaJabatan: 0,
             iuran: 0,
@@ -5210,17 +5247,21 @@
           };
         }
 
-        // 1721-VI: Bukan pegawai -> DPP = 50% x bruto (PMK 168/2023), tanpa Biaya Jabatan & tanpa PTKP.
+        // BP21 Non-Final: Bukan pegawai -> DPP = 50% x bruto per masa (non-kumulatif, PMK 168/2023), tanpa Biaya Jabatan & tanpa PTKP.
         if (meta.mode === 'nonpegawai') {
+          const dppMonth = roundPKP(Math.round(brutoMonth * UMKM.BUKAN_PEGAWAI_DPP));
+          const pphMonth = calcProgressiveTax(dppMonth).totalTax;
+          const pphThr = thr > 0
+            ? calcProgressiveTax(roundPKP(Math.round(thr * UMKM.BUKAN_PEGAWAI_DPP))).totalTax
+            : 0;
+          const estPph = pphMonth * months + pphThr;
           const dpp = Math.round(totalBruto * UMKM.BUKAN_PEGAWAI_DPP);
-          const neto = dpp;
-          const estPph = calcProgressiveTax(roundPKP(dpp)).totalTax;
           return {
-            isActive: neto > 0,
+            isActive: totalBruto > 0,
             isFinal: false,
             bupotType: meta.key,
             short: meta.short,
-            neto,
+            neto: dpp,
             pph: estPph,
             pphFinal: 0,
             totalBruto,
@@ -5452,32 +5493,63 @@
 
     /**
      * Menghitung Kredit Pajak Luar Negeri (PPh Pasal 24) sesuai PMK 192/PMK.03/2018.
-     * Batas maksimum per negara/sumber = (Neto LN / PKP) x PPh Terutang,
-     * dan total PPh 24 tidak boleh melebihi PPh Terutang pemilik SPT.
+     * Batas maksimum dihitung PER NEGARA (Pasal 6 ayat 3 PMK 192/2018):
+     * (Jumlah Neto LN Negara c / PKP) x PPh Terutang, dan total PPh 24 <= PPh Terutang pemilik SPT.
      */
     function computeForeignBreakdown(items, pkp, pphTerutang, ownerCap) {
       let remainingCap = Math.max(0, ownerCap || 0);
-      return items.map((f) => {
-        const netoLn = Math.max(0, Number(f.netoLn) || 0);
-        const taxPaidLn = Math.max(0, Number(f.taxPaidLn) || 0);
-        const maxLimit = (pkp > 0 && pphTerutang > 0 && netoLn > 0)
-          ? Math.round(Math.min(1, netoLn / pkp) * pphTerutang)
-          : 0;
-        const rawAllowed = Math.min(taxPaidLn, maxLimit);
-        const allowedCredit = Math.min(rawAllowed, remainingCap);
-        remainingCap = Math.max(0, remainingCap - allowedCredit);
-        return {
-          raw: f,
-          owner: f.owner,
-          netoLn,
-          taxPaidLn,
-          maxLimit,
-          rawAllowed,
-          allowedCredit,
-          cappedByLimit: taxPaidLn > maxLimit,
-          cappedByTotalTax: allowedCredit < rawAllowed,
-        };
+
+      // Kelompokkan per negara (nama kosong dianggap sumber terpisah)
+      const groups = new Map();
+      items.forEach((f) => {
+        const norm = (f.country || '').trim().toLowerCase();
+        const groupKey = norm ? `country:${norm}` : `item:${f.id}`;
+        if (!groups.has(groupKey)) groups.set(groupKey, []);
+        groups.get(groupKey).push(f);
       });
+
+      const resultsById = new Map();
+
+      groups.forEach((groupItems) => {
+        const groupNeto = groupItems.reduce((s, f) => s + Math.max(0, Number(f.netoLn) || 0), 0);
+        const groupTaxPaid = groupItems.reduce((s, f) => s + Math.max(0, Number(f.taxPaidLn) || 0), 0);
+
+        const groupMaxLimit = (pkp > 0 && pphTerutang > 0 && groupNeto > 0)
+          ? Math.round(Math.min(1, groupNeto / pkp) * pphTerutang)
+          : 0;
+
+        const groupRawAllowed = Math.min(groupTaxPaid, groupMaxLimit);
+        const groupAllowed = Math.min(groupRawAllowed, remainingCap);
+        remainingCap = Math.max(0, remainingCap - groupAllowed);
+
+        let leftToAssign = groupAllowed;
+        groupItems.forEach((f, idx) => {
+          const netoLn = Math.max(0, Number(f.netoLn) || 0);
+          const taxPaidLn = Math.max(0, Number(f.taxPaidLn) || 0);
+          const isLast = idx === groupItems.length - 1;
+          const share = groupTaxPaid > 0
+            ? (isLast ? leftToAssign : Math.min(leftToAssign, Math.round((taxPaidLn / groupTaxPaid) * groupAllowed)))
+            : 0;
+          leftToAssign = Math.max(0, leftToAssign - share);
+
+          resultsById.set(f.id, {
+            raw: f,
+            owner: f.owner,
+            netoLn,
+            taxPaidLn,
+            maxLimit: groupMaxLimit,
+            groupCount: groupItems.length,
+            groupNeto,
+            groupTaxPaid,
+            rawAllowed: groupRawAllowed,
+            allowedCredit: share,
+            cappedByLimit: groupTaxPaid > groupMaxLimit,
+            cappedByTotalTax: groupAllowed < groupRawAllowed,
+          });
+        });
+      });
+
+      return items.map((f) => resultsById.get(f.id));
     }
 
     function emptyCreditDetail() {
@@ -5691,8 +5763,10 @@
       const bupotFormLabel = [...new Set(bupotActiveAll.filter((i) => !i.isFinal).map((i) => i.short))].join(' / ')
         || 'BPA1/BPA2';
 
-      const netoH = bupotNetoH + bizNetoH + otherNetoH + foreignNetoH;
-      const netoW = bupotNetoW + bizNetoW + otherNetoW + foreignNetoW;
+      const domesticNetoH = bupotNetoH + bizNetoH + otherNetoH;
+      const domesticNetoW = bupotNetoW + bizNetoW + otherNetoW;
+      const netoH = Math.max(0, domesticNetoH) + foreignNetoH;
+      const netoW = Math.max(0, domesticNetoW) + foreignNetoW;
 
       const zakatH = Math.max(0, state.zakatHusband || 0);
       const zakatW = married ? Math.max(0, state.zakatWife || 0) : 0;
@@ -5748,7 +5822,7 @@
           pphTerutang: tax.totalTax,
           kredit: pphH,
           diff,
-          familyTotalTax: tax.totalTax + finalTaxTotal,
+          familyTotalTax: tax.totalTax + finalTaxTotal + bupotFinalTax,
           familyTotalDiff: diff + finalDiff,
         };
       }
@@ -5757,17 +5831,19 @@
       if (status === 'KK') {
         const src = classifyWifeIncome(activeWife);
         const wifeCount = src.employers;
-        const wifeNonFinalIncome = bizNetoW + otherNetoW + foreignNetoW + src.otherNonFinalNeto;
-        const autoFinal = wifeCount === 1 && !state.wifeRelatedBusiness && wifeNonFinalIncome === 0;
+        const wifeHasNonFinalBiz = bizRows.some((r) => r.owner === 'wife' && !r.isFinal);
+        const wifeNonFinalIncome = Math.max(0, bizNetoW) + otherNetoW + foreignNetoW + src.otherNonFinalNeto;
+        const hasWifeNonFinalActivity = wifeHasNonFinalBiz || wifeNonFinalIncome > 0;
+        const autoFinal = wifeCount === 1 && !state.wifeRelatedBusiness && !hasWifeNonFinalActivity;
         const wifeSource = ['auto', 'single', 'multi'].includes(state.wifeIncomeSource) ? state.wifeIncomeSource : 'auto';
         let wifeFinal = autoFinal;
         if (wifeSource === 'single') {
-          wifeFinal = wifeCount >= 1 && wifeNonFinalIncome === 0 && !state.wifeRelatedBusiness;
+          wifeFinal = wifeCount >= 1 && !hasWifeNonFinalActivity && !state.wifeRelatedBusiness;
         } else if (wifeSource === 'multi') {
           wifeFinal = false;
         }
-        const wifeMerged = !wifeFinal && (wifeCount >= 1 || wifeNonFinalIncome > 0);
-        const wifeSourceConflict = wifeSource === 'single' && (wifeNonFinalIncome > 0 || state.wifeRelatedBusiness);
+        const wifeMerged = !wifeFinal && (wifeCount >= 1 || hasWifeNonFinalActivity);
+        const wifeSourceConflict = wifeSource === 'single' && (hasWifeNonFinalActivity || state.wifeRelatedBusiness);
         const wifeMeta = {
           wifeEmployerCount: wifeCount,
           wifeOtherNonFinalNeto: src.otherNonFinalNeto,
@@ -5777,8 +5853,10 @@
         };
 
         if (wifeMerged) {
-          const ptkp = getPTKP('K/I', dep);
-          const netoCombined = netoEffH + netoEffW;
+          const bothEarn = netoEffH > 0 && netoEffW > 0;
+          const ptkp = getPTKP(bothEarn ? 'K/I' : 'K', dep);
+          const netoForTaxMerged = Math.max(0, domesticNetoH + domesticNetoW) + foreignNetoH + foreignNetoW;
+          const netoCombined = Math.max(0, netoForTaxMerged - zakatH - zakatW);
           const pkpRaw = Math.max(0, netoCombined - ptkp.amount);
           const pkp = roundPKP(pkpRaw);
           const tax = calcProgressiveTax(pkp);
@@ -5804,7 +5882,7 @@
             netoH, pphH, netoW, pphW,
             zakatH, zakatW,
             netoEffH, netoEffW,
-            netoForTax: netoH + netoW,
+            netoForTax: netoForTaxMerged,
             zakatForTax: zakatH + zakatW,
             ptkp, pkpRaw, pkp, tax,
             foreignRowsH, foreignRowsW, foreignRows,
@@ -5813,7 +5891,7 @@
             pphTerutang: tax.totalTax,
             kredit,
             diff,
-            familyTotalTax: tax.totalTax + finalTaxTotal,
+            familyTotalTax: tax.totalTax + finalTaxTotal + bupotFinalTax,
             familyTotalDiff: diff + finalDiff,
           };
         }
@@ -5862,7 +5940,7 @@
           pphTerutang: tax.totalTax,
           kredit,
           diff,
-          familyTotalTax: tax.totalTax + finalTaxTotal,
+          familyTotalTax: tax.totalTax + finalTaxTotal + bupotFinalTax + (wifeFinal ? src.employerPph : 0),
           familyTotalDiff: diff + finalDiff,
         };
       }
@@ -5924,9 +6002,64 @@
         pphTerutang: tax.totalTax,
         kredit,
         diff,
-        familyTotalTax: tax.totalTax + finalTaxTotal,
+        familyTotalTax: tax.totalTax + finalTaxTotal + bupotFinalTax,
         familyTotalDiff: diff + finalDiff,
       };
+    }
+
+    // ---- Ringkasan agregat omzet untuk guardrail batas Rp 4,8 Miliar ----
+    function getAggregateBizInfo(statusOverride) {
+      const status = statusOverride || state.status;
+      const rows = computeBusinessBreakdown(collectActiveBusinesses(status), status);
+      const grossTotal = rows.reduce((sum, r) => sum + r.gross, 0);
+      const grossUsahaOnly = rows
+        .filter((r) => r.raw.kind === 'usaha')
+        .reduce((sum, r) => sum + r.gross, 0);
+
+      return {
+        rows,
+        grossTotal,
+        grossUsahaOnly,
+        overNppnLimit: grossTotal >= UMKM.GROSS_LIMIT,
+        overUmkmLimit: grossUsahaOnly > UMKM.GROSS_LIMIT,
+        usingNppn: rows.some((r) => r.raw.scheme === 'nppn'),
+        usingFinal: rows.some((r) => r.isFinal),
+      };
+    }
+
+    function buildGuardrailHtml(info) {
+      if (info.rows.length === 0) return '';
+
+      const alerts = [];
+
+      if (info.overUmkmLimit && info.usingFinal) {
+        alerts.push(`
+          <div class="guardrail-alert danger">
+            <div class="guardrail-alert-title">Peredaran bruto usaha melampaui Rp 4,8 Miliar</div>
+            <div>Total omzet usaha saat ini <strong>${formatRp(info.grossUsahaOnly)}</strong> (&gt; Rp 4,8 Miliar). Bila baru terlampaui pada tahun pajak berjalan, PPh Final UMKM 0,5% tetap dihitung hingga akhir tahun pajak berjalan dan wajib beralih ke <strong>Pembukuan</strong> mulai tahun pajak berikutnya (Pasal 61 PP 55/2022 jo. PP 20/2026).</div>
+          </div>
+        `);
+      }
+
+      if (info.overNppnLimit && info.usingNppn) {
+        alerts.push(`
+          <div class="guardrail-alert danger">
+            <div class="guardrail-alert-title">Peredaran bruto gabungan mencapai atau melebihi Rp 4,8 Miliar</div>
+            <div>Total omzet usaha + pekerjaan bebas (termasuk suami-istri) saat ini <strong>${formatRp(info.grossTotal)}</strong> (&ge; Rp 4,8 Miliar). Wajib Pajak <strong>wajib menyelenggarakan Pembukuan</strong> dan tidak dapat memakai NPPN (Pasal 14 UU PPh &amp; PER-17/PJ/2015).</div>
+          </div>
+        `);
+      }
+
+      if (alerts.length === 0 && info.overNppnLimit && info.rows.every((r) => r.raw.scheme === 'pembukuan')) {
+        alerts.push(`
+          <div class="guardrail-alert">
+            <div class="guardrail-alert-title">Peredaran bruto gabungan mencapai atau melampaui Rp 4,8 Miliar</div>
+            <div>Total omzet <strong>${formatRp(info.grossTotal)}</strong>. Skema Pembukuan sudah tepat; pastikan peredaran bruto ini diuji dari penggabungan omzet suami-istri.</div>
+          </div>
+        `);
+      }
+
+      return alerts.join('');
     }
 
     // =========================================================================
@@ -6004,6 +6137,7 @@
         state.businesses = biz.map((b) => {
           const fresh = createEmptyBusiness(b.owner === 'wife' ? 'wife' : 'husband');
           const merged = { ...fresh, ...b, id: nextId++ };
+          merged.isLoss = !!merged.isLoss;
           if (!Array.isArray(merged.months) || merged.months.length !== 12) merged.months = emptyMonths();
           return merged;
         });
@@ -6514,9 +6648,53 @@
       persistSoon();
     }
 
+    function refreshBupotDynamicNotices(calcOverride) {
+      const calc = calcOverride || evaluateScenario();
+      const married = isMarried();
+      const activeOwner = married ? state.ownerTab : 'husband';
+
+      const terBanner = document.getElementById('bupot-ter-notice');
+      if (terBanner) {
+        const ownerSuperseded = (calc.supersededTer || []).filter((x) => x.ter.raw.owner === activeOwner);
+        if (ownerSuperseded.length > 0) {
+          terBanner.className = 'soft-notice merged-notice';
+          terBanner.innerHTML = `
+            <div class="soft-notice-title">TER digantikan BPA1/BPA2 masa Desember</div>
+            <div>${ownerSuperseded.length} kartu TER tidak ikut dihitung karena pemilik yang sama sudah memiliki BPA1/BPA2 dari pemberi kerja yang sama (mencegah penghitungan ganda). Bila kartu TER berasal dari pemberi kerja berbeda, isi <strong>Nama Pemberi Kerja</strong> pada tiap kartu.</div>
+          `;
+        } else {
+          terBanner.className = 'hidden';
+          terBanner.innerHTML = '';
+        }
+      }
+
+      const showWifeCheckbox = state.status === 'KK' && state.ownerTab === 'wife';
+      const conflictEl = document.getElementById('wife-source-conflict');
+      if (conflictEl) {
+        const curSource = ['auto', 'single', 'multi'].includes(state.wifeIncomeSource) ? state.wifeIncomeSource : 'auto';
+        if (showWifeCheckbox && calc.wifeSourceConflict) {
+          conflictEl.classList.remove('hidden');
+          conflictEl.innerHTML = '<strong>Peringatan:</strong> Pilihan "Satu pemberi kerja saja" bertentangan dengan data (ada usaha/pekerjaan bebas istri, penghasilan non-final lain, atau hubungan usaha dengan suami). Sesuai Pasal 8 ayat (1) UU PPh, penghasilan istri tetap digabung ke SPT suami.';
+        } else if (showWifeCheckbox && curSource === 'single' && (calc.wifeEmployerCount || 0) >= 2) {
+          conflictEl.classList.remove('hidden');
+          conflictEl.innerHTML = '<strong>Catatan:</strong> Terdapat lebih dari 1 kartu pegawai pada tab Istri. Pastikan seluruh kartu berasal dari 1 pemberi kerja yang sama sesuai bukti potong agar status final sah.';
+        } else {
+          conflictEl.classList.add('hidden');
+          conflictEl.innerHTML = '';
+        }
+      }
+    }
+
     function handleNameInput(id, value) {
       const b = state.bupots.find((x) => x.id === id);
-      if (b) b.name = value;
+      if (!b) return;
+      b.name = value;
+      const calc = evaluateScenario();
+      refreshBupotDynamicNotices(calc);
+      updateOwnerTabBadges();
+      renderMenu();
+      renderProfileUI();
+      renderResults();
       persistSoon();
     }
 
@@ -6570,13 +6748,16 @@
       const comp = computeBupot(b);
       if (!comp.isActive) {
         if (meta.mode === 'final') {
-          return 'Isi jumlah pesangon / manfaat pensiun bruto untuk melihat estimasi PPh 21 Final (tarif PP 68/2009).';
+          return 'Isi jumlah uang pesangon bruto untuk melihat estimasi PPh 21 Final (tarif Pasal 4 PP 68/2009).';
+        }
+        if (meta.mode === 'finalpensiun') {
+          return 'Isi jumlah manfaat pensiun / THT / JHT bruto untuk melihat estimasi PPh 21 Final (tarif Pasal 5 PP 68/2009).';
         }
         if (meta.mode === 'finalmanual') {
           return 'Isi penghasilan bruto untuk melihat estimasi PPh Pasal 26 final (20%).';
         }
         if (meta.mode === 'nonpegawai') {
-          return 'Isi penghasilan bruto per bulan untuk menghitung DPP 50% (PMK 168/2023) dan estimasi PPh 21 bukan pegawai.';
+          return 'Isi penghasilan bruto per masa untuk menghitung DPP 50% (non-kumulatif, PMK 168/2023) dan estimasi PPh 21 bukan pegawai.';
         }
         if (meta.mode === 'netopenuh') {
           return meta.rate > 0
@@ -6590,10 +6771,11 @@
       }
       const isWifeMarried = b.owner === 'wife' && isMarried();
 
-      if (meta.mode === 'final') {
+      if (meta.mode === 'final' || meta.mode === 'finalpensiun') {
+        const isPensiun = meta.mode === 'finalpensiun';
         return `
-          Bruto Pesangon / Manfaat Pensiun: <strong>${formatRp(comp.totalBruto)}</strong> ·
-          Est. PPh 21 Final (PP 68/2009): <strong>${formatRp(comp.pphFinal)}</strong>
+          Bruto ${isPensiun ? 'Manfaat Pensiun / THT / JHT' : 'Uang Pesangon'}: <strong>${formatRp(comp.totalBruto)}</strong> ·
+          Est. PPh 21 Final (${isPensiun ? 'Ps. 5' : 'Ps. 4'} PP 68/2009): <strong>${formatRp(comp.pphFinal)}</strong>
           <span class="bruto-note">Bersifat FINAL: tidak digabung ke penghasilan neto SPT dan tidak dapat dikreditkan. Dilaporkan pada Lampiran Penghasilan Final.</span>
         `;
       }
@@ -6623,9 +6805,9 @@
 
       if (meta.mode === 'nonpegawai') {
         return `
-          DPP 50% × Bruto (Neto Setahun): <strong>${formatRp(comp.neto)}</strong> ·
-          Est. PPh 21 Dipotong: <strong>${formatRp(comp.pph)}</strong>
-          <span class="bruto-note">Bukan pegawai / pegawai tidak tetap: DPP = 50% × penghasilan bruto (PMK 168/2023), tanpa Biaya Jabatan dan tanpa pengurang PTKP.</span>
+          DPP 50% × Bruto (Estimasi Neto): <strong>${formatRp(comp.neto)}</strong> ·
+          Est. PPh 21 Dipotong (per masa): <strong>${formatRp(comp.pph)}</strong>
+          <span class="bruto-note">Bukan pegawai (PMK 168/2023): pemotongan dihitung per masa/pembayaran (tidak kumulatif) dengan DPP 50% × bruto, tanpa Biaya Jabatan &amp; PTKP. Angka 50% hanya estimasi; pekerja bebas yang menerapkan NPPN/Pembukuan disarankan mengisi penghasilan di menu Usaha &amp; Bebas dan tidak mengisi ulang di sini agar tidak ganda.</span>
           ${isWifeMarried ? '<span class="bruto-note">Pemotongan pemberi kerja karyawati kawin otomatis memakai PTKP TK/0 (Rp 54.000.000) sesuai Pasal 7 ayat (2) UU PPh &amp; PMK 168/2023.</span>' : ''}
         `;
       }
@@ -6731,47 +6913,6 @@
       const ownerTabs = document.getElementById('owner-tabs');
       ownerTabs.classList.toggle('hidden', !married);
       if (married) updateOwnerTabBadges();
-    }
-
-    // ---- Ringkasan agregat omzet untuk guardrail batas Rp 4,8 Miliar ----
-    function getAggregateBizInfo(statusOverride) {
-      const status = statusOverride || state.status;
-      const rows = computeBusinessBreakdown(collectActiveBusinesses(status), status);
-      const grossTotal = rows.reduce((sum, r) => sum + r.gross, 0);
-      return {
-        rows,
-        grossTotal,
-        overLimit: grossTotal >= UMKM.GROSS_LIMIT,
-        usingNonPembukuan: rows.some((r) => r.raw.scheme === 'final' || r.raw.scheme === 'nppn'),
-        usingFinal: rows.some((r) => r.isFinal),
-      };
-    }
-
-    function buildGuardrailHtml(info) {
-      if (info.rows.length === 0) return '';
-
-      const alerts = [];
-
-      if (info.overLimit && info.usingNonPembukuan) {
-        const finalNote = info.usingFinal
-          ? ' Bila omzet Rp 4,8 Miliar baru terlampaui pada tahun pajak berjalan, PPh Final UMKM 0,5% tetap dihitung hingga akhir tahun pajak berjalan dan wajib beralih ke Pembukuan mulai tahun pajak berikutnya (Pasal 61 PP 55/2022 jo. PP 20/2026).'
-          : '';
-        alerts.push(`
-          <div class="guardrail-alert danger">
-            <div class="guardrail-alert-title">Peredaran bruto gabungan mencapai atau melebihi Rp 4,8 Miliar</div>
-            <div>Total omzet usaha + pekerjaan bebas (termasuk suami-istri) saat ini <strong>${formatRp(info.grossTotal)}</strong>. Wajib Pajak <strong>wajib menyelenggarakan Pembukuan</strong> dan tidak lagi dapat memakai PPh Final UMKM 0,5% maupun NPPN pada tahun berikutnya (Pasal 1 PER-17/PJ/2015 &amp; PP 55/2022 jo. PP 20/2026).${finalNote}</div>
-          </div>
-        `);
-      } else if (info.overLimit) {
-        alerts.push(`
-          <div class="guardrail-alert">
-            <div class="guardrail-alert-title">Peredaran bruto gabungan melampaui Rp 4,8 Miliar</div>
-            <div>Total omzet <strong>${formatRp(info.grossTotal)}</strong>. Skema Pembukuan sudah tepat; pastikan peredaran bruto ini diuji dari penggabungan omzet suami-istri.</div>
-          </div>
-        `);
-      }
-
-      return alerts.join('');
     }
 
     function buildBizPreviewHtml(b) {
@@ -7035,7 +7176,7 @@
                   ` : `
                     <label class="field-label" for="bizneto-${b.id}">Laba / Rugi Neto Fiskal Setahun (Rp)</label>
                     <div class="input-wrap">
-                      <span class="input-prefix">Rp</span>
+                      <span class="input-prefix">${b.isLoss ? '− Rp' : 'Rp'}</span>
                       <input
                         id="bizneto-${b.id}"
                         type="text"
@@ -7047,6 +7188,12 @@
                         oninput="setBizMoney(${b.id}, 'netoYear', this)"
                       />
                     </div>
+                    <label class="wife-checkbox-wrap" style="margin-top: 8px; padding: 8px 10px;">
+                      <input type="checkbox" ${b.isLoss ? 'checked' : ''} onchange="setBizField(${b.id}, 'isLoss', this.checked)" />
+                      <span class="wife-checkbox-text">
+                        Rugi Fiskal (−) — mengompensasi penghasilan neto dalam negeri lainnya di tahun berjalan
+                      </span>
+                    </label>
                   `}
                 </div>
               ` : ''}
@@ -7112,13 +7259,29 @@
                           oninput="setBizMoney(${b.id}, 'pph21BpBruto', this)"
                         />
                       </div>
-                      <div class="field-hint">DPP 50% × bruto (PMK 168/2023) × tarif Pasal 17 = <strong>${formatRp(businessCreditOther(b))}</strong> estimasi dipotong.</div>
+                      <div class="field-hint">DPP 50% × bruto (PMK 168/2023) × tarif Pasal 17 = <strong>${formatRp(businessPph21Bp(b))}</strong> estimasi dipotong (asumsi 1 kali pembayaran; bila diterima berkali-kali, gunakan input Nominal sesuai bukti potong).</div>
                     `}
                   </div>
 
                   <div class="input-grid-2">
                     <div>
-                      <label class="field-label" for="biz23-${b.id}">PPh 22/23 Dipotong (Rp)</label>
+                      <label class="field-label" for="biz22-${b.id}">PPh Pasal 22 Dipungut (Rp)</label>
+                      <div class="input-wrap">
+                        <span class="input-prefix">Rp</span>
+                        <input
+                          id="biz22-${b.id}"
+                          type="text"
+                          inputmode="numeric"
+                          autocomplete="off"
+                          class="text-input has-prefix tabular"
+                          value="${formatInputVal(b.pph22)}"
+                          placeholder="0"
+                          oninput="setBizMoney(${b.id}, 'pph22', this)"
+                        />
+                      </div>
+                    </div>
+                    <div>
+                      <label class="field-label" for="biz23-${b.id}">PPh Pasal 23 Dipotong (Rp)</label>
                       <div class="input-wrap">
                         <span class="input-prefix">Rp</span>
                         <input
@@ -7133,21 +7296,22 @@
                         />
                       </div>
                     </div>
-                    <div>
-                      <label class="field-label" for="biz25-${b.id}">Angsuran PPh 25 Dibayar (Rp)</label>
-                      <div class="input-wrap">
-                        <span class="input-prefix">Rp</span>
-                        <input
-                          id="biz25-${b.id}"
-                          type="text"
-                          inputmode="numeric"
-                          autocomplete="off"
-                          class="text-input has-prefix tabular"
-                          value="${formatInputVal(b.pph25)}"
-                          placeholder="0"
-                          oninput="setBizMoney(${b.id}, 'pph25', this)"
-                        />
-                      </div>
+                  </div>
+
+                  <div>
+                    <label class="field-label" for="biz25-${b.id}">Angsuran PPh 25 Dibayar (Rp)</label>
+                    <div class="input-wrap">
+                      <span class="input-prefix">Rp</span>
+                      <input
+                        id="biz25-${b.id}"
+                        type="text"
+                        inputmode="numeric"
+                        autocomplete="off"
+                        class="text-input has-prefix tabular"
+                        value="${formatInputVal(b.pph25)}"
+                        placeholder="0"
+                        oninput="setBizMoney(${b.id}, 'pph25', this)"
+                      />
                     </div>
                   </div>
 
@@ -7368,22 +7532,7 @@
       }).join('');
 
       const calc = evaluateScenario();
-
-      // Banner jika ada TER yang digantikan oleh BPA1/BPA2 pemberi kerja yang sama
-      const terBanner = document.getElementById('bupot-ter-notice');
-      if (terBanner) {
-        const ownerSuperseded = (calc.supersededTer || []).filter((x) => x.ter.raw.owner === activeOwner);
-        if (ownerSuperseded.length > 0) {
-          terBanner.className = 'soft-notice merged-notice';
-          terBanner.innerHTML = `
-            <div class="soft-notice-title">TER digantikan BPA1/BPA2 masa Desember</div>
-            <div>${ownerSuperseded.length} kartu TER tidak ikut dihitung karena pemilik yang sama sudah memiliki BPA1/BPA2 dari pemberi kerja yang sama (mencegah penghitungan ganda). Bila kartu TER berasal dari pemberi kerja berbeda, isi <strong>Nama Pemberi Kerja</strong> pada tiap kartu.</div>
-          `;
-        } else {
-          terBanner.className = 'hidden';
-          terBanner.innerHTML = '';
-        }
-      }
+      refreshBupotDynamicNotices(calc);
 
       // Pilihan sumber penghasilan istri & checkbox khusus Tab Istri pada status KK
       const showWifeCheckbox = state.status === 'KK' && state.ownerTab === 'wife';
@@ -7397,19 +7546,6 @@
           const radio = opt.querySelector('input[type="radio"]');
           if (radio) radio.checked = (val === curSource);
         });
-        const conflictEl = document.getElementById('wife-source-conflict');
-        if (conflictEl) {
-          if (showWifeCheckbox && calc.wifeSourceConflict) {
-            conflictEl.classList.remove('hidden');
-            conflictEl.innerHTML = '<strong>Peringatan:</strong> Pilihan "Satu pemberi kerja saja" bertentangan dengan data (ada usaha/pekerjaan bebas istri, penghasilan non-final lain, atau hubungan usaha dengan suami). Sesuai Pasal 8 ayat (1) UU PPh, penghasilan istri tetap digabung ke SPT suami.';
-          } else if (showWifeCheckbox && curSource === 'single' && (calc.wifeEmployerCount || 0) >= 2) {
-            conflictEl.classList.remove('hidden');
-            conflictEl.innerHTML = '<strong>Catatan:</strong> Terdapat lebih dari 1 kartu pegawai pada tab Istri. Pastikan seluruh kartu berasal dari 1 pemberi kerja yang sama sesuai bukti potong agar status final sah.';
-          } else {
-            conflictEl.classList.add('hidden');
-            conflictEl.innerHTML = '';
-          }
-        }
       }
 
       const wifeCbWrap = document.getElementById('wife-business-wrap');
@@ -7633,7 +7769,7 @@
                         oninput="setCreditMoney(${c.id}, 'grossAmount', this)"
                       />
                     </div>
-                    <div class="field-hint">DPP 50% × bruto (PMK 168/2023) × tarif Pasal 17.</div>
+                    <div class="field-hint">DPP 50% × bruto (PMK 168/2023) × tarif Pasal 17 (asumsi 1 kali pembayaran; bila diterima berkali-kali, gunakan input Nominal sesuai bukti potong).</div>
                   `}
                 </div>
               ` : `
@@ -7724,7 +7860,8 @@
       const row = (calc.foreignRows || []).find((r) => r.raw.id === f.id);
       const maxLimit = row ? row.maxLimit : 0;
       const allowed = row ? row.allowedCredit : 0;
-      let html = `Neto LN: <strong>${formatRp(netoLn)}</strong> · Pajak LN: <strong>${formatRp(taxPaidLn)}</strong> · Batas Maks. KPLN: <strong>${formatRp(maxLimit)}</strong> · Kredit PPh 24 Diakui: <strong>${formatRp(allowed)}</strong>`;
+      const groupNote = row && row.groupCount > 1 ? ` (gabungan ${row.groupCount} sumber negara ini)` : '';
+      let html = `Neto LN: <strong>${formatRp(netoLn)}</strong> · Pajak LN: <strong>${formatRp(taxPaidLn)}</strong> · Batas Maks. KPLN${groupNote}: <strong>${formatRp(maxLimit)}</strong> · Kredit PPh 24 Diakui: <strong>${formatRp(allowed)}</strong>`;
       if (row && (row.cappedByLimit || row.cappedByTotalTax)) {
         html += `<span class="bruto-note" style="color: var(--amber-text);">Sebagian pajak LN (${formatRp(taxPaidLn - allowed)}) melebihi batas maksimum KPLN / PPh Terutang sehingga tidak dapat dikreditkan atau direstitusi.</span>`;
       }
@@ -8232,7 +8369,7 @@
       }
 
       const hasPph26 = rows.some((r) => r.bupotType === 'BP26' || r.bupotType === 'BPNR');
-      const hasPph21Final = rows.some((r) => r.bupotType === 'BP21F');
+      const hasPph21Final = rows.some((r) => r.bupotType === 'BP21F' || r.bupotType === 'BP21F_PENSIUN');
       const title = hasPph26 && hasPph21Final
         ? 'Penghasilan Final — PPh 21 Final & PPh Pasal 26 (Lampiran Penghasilan Final)'
         : hasPph26
@@ -8301,11 +8438,11 @@
             </div>
             ${opptMonthly > 0 ? `
               <div style="margin-top: 8px;">
-                <strong>Alternatif WP OPPT:</strong> 0,75% × omzet bulanan per tempat usaha = <strong>${formatRp(opptMonthly)}/bulan</strong> (Pasal 234 PMK 81/2024) dan menjadi kredit pajak di akhir tahun.
+                <strong>Estimasi Rata-Rata Angsuran WP OPPT (0,75% omzet/bulan):</strong> rata-rata <strong>${formatRp(opptMonthly)}/bulan</strong>. Pada praktiknya setoran dihitung sebesar 0,75% dari <strong>omzet aktual tiap bulan per tempat usaha</strong> (Pasal 234 PMK 81/2024), menggantikan penghitungan 1/12 atas usaha OPPT tersebut dan menjadi kredit pajak di akhir tahun.
               </div>
             ` : ''}
             <div style="margin-top: 8px;">
-              Angsuran disetor paling lambat tanggal 15 bulan berikutnya (KAP 411125 - KJS 100).
+              Angsuran disetor paling lambat tanggal 15 bulan berikutnya (KAP 411125 - KJS 100). Estimasi 1/12 mengasumsikan seluruh penghasilan bersifat teratur; apabila terdapat penghasilan tidak teratur (hadiah, keuntungan pengalihan harta, honorarium insidental), penghasilan tersebut dikeluarkan terlebih dahulu dari dasar penghitungan angsuran PPh Pasal 25.
             </div>
           </div>
         `;
@@ -8326,11 +8463,11 @@
           </div>
           ${opptMonthly > 0 ? `
             <div style="margin-top: 8px;">
-              <strong>Alternatif WP OPPT:</strong> 0,75% × omzet bulanan per tempat usaha = <strong>${formatRp(opptMonthly)}/bulan</strong> (Pasal 234 PMK 81/2024) dan menjadi kredit pajak di akhir tahun.
+              <strong>Estimasi Rata-Rata Angsuran WP OPPT (0,75% omzet/bulan):</strong> rata-rata <strong>${formatRp(opptMonthly)}/bulan</strong>. Pada praktiknya setoran dihitung sebesar 0,75% dari <strong>omzet aktual tiap bulan per tempat usaha</strong> (Pasal 234 PMK 81/2024), menggantikan penghitungan 1/12 atas usaha OPPT tersebut dan menjadi kredit pajak di akhir tahun.
             </div>
           ` : ''}
           <div style="margin-top: 8px;">
-            Angsuran disetor paling lambat tanggal 15 bulan berikutnya (KAP 411125 - KJS 100), dan dapat diubah setelah menyampaikan permohonan pengurangan angsuran.
+            Angsuran disetor paling lambat tanggal 15 bulan berikutnya (KAP 411125 - KJS 100), dan dapat diubah setelah menyampaikan permohonan pengurangan angsuran. Estimasi 1/12 mengasumsikan seluruh penghasilan bersifat teratur; apabila terdapat penghasilan tidak teratur (hadiah, keuntungan pengalihan harta, honorarium insidental), penghasilan tersebut dikeluarkan terlebih dahulu dari dasar penghitungan angsuran PPh Pasal 25.
           </div>
         </div>
       `;
@@ -8588,10 +8725,10 @@
       const netoUsaha = calc.bizNetoH + (includeWifeNeto ? calc.bizNetoW : 0);
       const netoLain = calc.otherNetoH + (includeWifeNeto ? calc.otherNetoW : 0);
       const netoLn = calc.foreignNetoH + (includeWifeNeto ? calc.foreignNetoW : 0);
-      const activeNetoSources = [netoPekerjaan, netoUsaha, netoLain, netoLn].filter((v) => v > 0).length;
-      if (activeNetoSources > 1 || netoLn > 0 || netoLain > 0) {
+      const activeNetoSources = [netoPekerjaan, netoUsaha, netoLain, netoLn].filter((v) => v !== 0).length;
+      if (activeNetoSources > 1 || netoLn > 0 || netoLain > 0 || netoUsaha < 0) {
         if (netoPekerjaan > 0) netoSubRows.push([`Neto Pekerjaan (${calc.bupotFormLabel})`, formatRp(netoPekerjaan)]);
-        if (netoUsaha > 0) netoSubRows.push(['Neto Usaha / Pekerjaan Bebas', formatRp(netoUsaha)]);
+        if (netoUsaha !== 0) netoSubRows.push(['Neto Usaha / Pekerjaan Bebas', formatRp(netoUsaha)]);
         if (netoLain > 0) netoSubRows.push(['Neto Dalam Negeri Lainnya', formatRp(netoLain)]);
         if (netoLn > 0) netoSubRows.push(['Neto Luar Negeri (Worldwide Income)', formatRp(netoLn)]);
       }
@@ -8724,7 +8861,7 @@
             reasons.push('sifat final penghasilan istri gugur karena bekerja pada lebih dari 1 pemberi kerja sehingga digabung ke SPT Suami');
           } else if (otherBupot > 0) {
             reasons.push('sifat final penghasilan istri gugur karena memiliki penghasilan non-final selain pegawai tetap (BP21/BPPU/Digunggung) sehingga digabung ke SPT Suami');
-          } else if (calc.bizNetoW > 0) {
+          } else if (calc.bizNetoW !== 0 || (calc.bizRows || []).some((r) => r.owner === 'wife' && !r.isFinal)) {
             reasons.push('istri menjalankan usaha/pekerjaan bebas dengan skema NPPN atau Pembukuan sehingga penghasilan netonya digabung ke SPT Suami');
           } else if (calc.otherNetoW > 0 || calc.foreignNetoW > 0) {
             reasons.push('istri memiliki penghasilan non-final lainnya atau penghasilan luar negeri sehingga digabung ke SPT Suami');
@@ -8872,11 +9009,25 @@
               <td data-label="Opsi KK (Gabung)">${formatRp(simKK.pphTerutang)}</td>
               <td data-label="Opsi PH / MT">${formatRp(simPH.pphTerutang)}</td>
             </tr>
+            ${simKK.mode === 'KK_FINAL' ? `
+              <tr>
+                <td>PPh 21 Final Istri (1 Pemberi Kerja)</td>
+                <td data-label="Opsi KK (Gabung)">${formatRp(simKK.pphW)}</td>
+                <td data-label="Opsi PH / MT">Digabung ke Pasal 17</td>
+              </tr>
+            ` : ''}
             ${(simKK.finalTaxTotal > 0 || simPH.finalTaxTotal > 0) ? `
               <tr>
                 <td>PPh Final UMKM 0,5%</td>
                 <td data-label="Opsi KK (Gabung)">${formatRp(simKK.finalTaxTotal)}</td>
                 <td data-label="Opsi PH / MT">${formatRp(simPH.finalTaxTotal)}</td>
+              </tr>
+            ` : ''}
+            ${(simKK.bupotFinalTax > 0 || simPH.bupotFinalTax > 0) ? `
+              <tr>
+                <td>PPh Final Bukti Potong (BP21 Final/BP26)</td>
+                <td data-label="Opsi KK (Gabung)">${formatRp(simKK.bupotFinalTax)}</td>
+                <td data-label="Opsi PH / MT">${formatRp(simPH.bupotFinalTax)}</td>
               </tr>
             ` : ''}
             <tr>
@@ -9058,14 +9209,16 @@
       const hasNonSembilan = state.businesses.some((b) => b.kind === 'usaha' && b.scheme === 'nppn' && !b.useCustomNorma && getBusinessNormaPct(b) === 0);
 
       let note = '';
-      if (hasPembukuan) {
-        note = 'Seperti biasa: kartu usaha berskema Pembukuan tidak ikut dibandingkan karena netonya berbasis biaya riil, bukan norma.';
-      } else if (better === 'final') {
+      if (better === 'final') {
         note = `<strong>Skema Final UMKM 0,5% lebih hemat ${formatRp(diff)}</strong> dibanding NPPN pada komposisi penghasilan saat ini.`;
       } else if (better === 'nppn') {
         note = `<strong>Skema NPPN lebih hemat ${formatRp(diff)}</strong> dibanding Final 0,5%. Umumnya terjadi saat persentase norma rendah atau ada kredit pajak non-final besar.`;
       } else {
         note = `<strong>Beban pajak kedua skema sama (${formatRp(taxFinal)})</strong> pada komposisi saat ini.`;
+      }
+
+      if (hasPembukuan) {
+        note += ' Catatan: kartu usaha berskema Pembukuan tidak ikut diubah dalam perbandingan ini karena netonya berbasis biaya riil, bukan norma.';
       }
 
       return { simFinal, simNppn, taxFinal, taxNppn, better, diff, hasPembukuan, hasNonSembilan, note, useOverride };
@@ -9494,10 +9647,10 @@
         blocks.push({
           kind: 'table',
           title: 'C.6 Kredit Pajak Luar Negeri (Lampiran 2C)',
-          head: ['Negara', 'Jenis Penghasilan', 'Neto LN', 'Pajak Dibayar LN', 'Batas Maksimum', 'Diakui'],
+          head: ['Negara', 'Jenis Penghasilan', 'Neto LN', 'Pajak Dibayar LN', 'Batas Maks. Negara', 'Diakui'],
           num: [2, 3, 4, 5],
           rows: rowsC6,
-          note: '<div class="rp-note">Batas maksimum per negara = (Neto LN / PKP) x PPh Terutang, dan total PPh Pasal 24 tidak boleh melebihi PPh Terutang (PMK 192/PMK.03/2018). Hanya penghasilan luar negeri neto positif yang menambah PKP.</div>',
+          note: '<div class="rp-note">Batas maksimum dihitung per negara = (Jumlah Neto LN Negara / PKP) x PPh Terutang (Pasal 6 ayat 3 PMK 192/PMK.03/2018), dan total PPh Pasal 24 tidak boleh melebihi PPh Terutang. Hanya penghasilan luar negeri neto positif yang menambah PKP.</div>',
         });
       }
 
@@ -9525,10 +9678,10 @@
       const netoLain = calc.otherNetoH + (includeWifeNeto ? calc.otherNetoW : 0);
       const netoLn = calc.foreignNetoH + (includeWifeNeto ? calc.foreignNetoW : 0);
       const netoSubRows = [];
-      const activeNetoSources = [netoPekerjaan, netoUsaha, netoLain, netoLn].filter((v) => v > 0).length;
-      if (activeNetoSources > 1 || netoLn > 0 || netoLain > 0) {
+      const activeNetoSources = [netoPekerjaan, netoUsaha, netoLain, netoLn].filter((v) => v !== 0).length;
+      if (activeNetoSources > 1 || netoLn > 0 || netoLain > 0 || netoUsaha < 0) {
         if (netoPekerjaan > 0) netoSubRows.push([`Neto pekerjaan (${calc.bupotFormLabel})`, formatRp(netoPekerjaan)]);
-        if (netoUsaha > 0) netoSubRows.push(['Neto usaha / pekerjaan bebas', formatRp(netoUsaha)]);
+        if (netoUsaha !== 0) netoSubRows.push(['Neto usaha / pekerjaan bebas', formatRp(netoUsaha)]);
         if (netoLain > 0) netoSubRows.push(['Neto dalam negeri lainnya', formatRp(netoLain)]);
         if (netoLn > 0) netoSubRows.push(['Neto luar negeri (worldwide income)', formatRp(netoLn)]);
       }
@@ -9644,7 +9797,7 @@
           rowsG.push(['Dasar perhitungan', `(PPh Terutang ${formatRp(calc.pphTerutang)} - kredit pihak lain ${formatRp(pph25.kreditPihakLain)}) / 12`]);
         }
         if (pph25.opptMonthly > 0) {
-          rowsG.push(['Alternatif WP OPPT (0,75% omzet bulanan)', formatRp(pph25.opptMonthly)]);
+          rowsG.push(['Estimasi rata-rata angsuran WP OPPT (0,75% omzet/bulan)', formatRp(pph25.opptMonthly)]);
         }
         blocks.push({
           kind: 'table',
@@ -9653,7 +9806,7 @@
           head: null,
           num: [],
           rows: rowsG.map(([k, v]) => ({ cells: [reportEscape(k), reportEscape(v)] })),
-          note: '<div class="rp-note">Angsuran disetor paling lambat tanggal 15 bulan berikutnya dengan kode KAP 411125, KJS 100. Dasar perhitungan tidak dikurangi angsuran PPh 25 dan pokok STP yang sudah dibayar pada tahun berjalan. WP OPPT dapat memakai 0,75% dari omzet bulanan per tempat usaha (Pasal 234 PMK 81/2024).</div>',
+          note: '<div class="rp-note">Angsuran disetor paling lambat tanggal 15 bulan berikutnya dengan kode KAP 411125, KJS 100. Dasar perhitungan 1/12 tidak dikurangi angsuran PPh 25 dan pokok STP tahun berjalan, serta mengasumsikan seluruh penghasilan bersifat teratur (penghasilan tidak teratur seperti hadiah, pengalihan harta, atau honorarium insidental dikeluarkan terlebih dahulu). Untuk WP OPPT, setoran aktual sebesar 0,75% dari omzet bulanan tiap tempat usaha menggantikan skema 1/12 atas usaha OPPT tersebut (Pasal 234 PMK 81/2024).</div>',
         });
       }
 
@@ -9702,8 +9855,14 @@
           { cells: ['PTKP digunakan', reportEscape(statusCmp.simKK.ptkp.code), reportEscape(statusCmp.simPH.ptkp.code)] },
           { cells: ['PPh non-final (Pasal 17)', formatRp(statusCmp.simKK.pphTerutang), formatRp(statusCmp.simPH.pphTerutang)] },
         ];
+        if (statusCmp.simKK.mode === 'KK_FINAL') {
+          rowsJ.push({ cells: ['PPh 21 Final Istri (1 Pemberi Kerja)', formatRp(statusCmp.simKK.pphW), 'Digabung ke Pasal 17'] });
+        }
         if (statusCmp.simKK.finalTaxTotal > 0 || statusCmp.simPH.finalTaxTotal > 0) {
           rowsJ.push({ cells: ['PPh Final UMKM 0,5%', formatRp(statusCmp.simKK.finalTaxTotal), formatRp(statusCmp.simPH.finalTaxTotal)] });
+        }
+        if (statusCmp.simKK.bupotFinalTax > 0 || statusCmp.simPH.bupotFinalTax > 0) {
+          rowsJ.push({ cells: ['PPh Final Bukti Potong (BP21 Final/BP26)', formatRp(statusCmp.simKK.bupotFinalTax), formatRp(statusCmp.simPH.bupotFinalTax)] });
         }
         rowsJ.push({ cells: ['Total pajak keluarga', `<strong>${formatRp(statusCmp.simKK.familyTotalTax)}</strong>`, `<strong>${formatRp(statusCmp.simPH.familyTotalTax)}</strong>`], cls: 'rp-total' });
         const fmtSigned = (x) => (x > 0 ? `KB ${formatRp(x)}` : (x < 0 ? `LB ${formatRp(Math.abs(x))}` : 'Nihil'));
@@ -9728,8 +9887,8 @@
             <li>Tarif Pasal 17 UU HPP (5%, 15%, 25%, 30%, 35%) dengan PKP dibulatkan ke bawah dalam ribuan penuh (Pasal 17 ayat 4 UU PPh).</li>
             <li>PPh Final UMKM 0,5% mengacu PP 55/2022 jo. PP 20/2026 dan PMK 164/2023, dengan kuota omzet bebas PPh Rp 500 juta bagi Orang Pribadi.</li>
             <li>NPPN mengacu PER-17/PJ/2015 (persentase norma per KLU dan zona wilayah); Pembukuan wajib saat peredaran bruto gabungan mencapai Rp 4,8 miliar.</li>
-            <li>PTKP, Biaya Jabatan 5% (maks. Rp 500.000 per bulan), dan DPP 50% bukan pegawai mengacu PMK 101/PMK.010/2016 dan PMK 168/2023.</li>
-            <li>Kredit pajak luar negeri mengacu Pasal 24 UU PPh dan PMK 192/PMK.03/2018; angsuran PPh Pasal 25 mengacu Pasal 25 UU PPh dan PMK 81/2024.</li>
+            <li>PTKP, Biaya Jabatan 5% (maks. Rp 500.000 per bulan), dan DPP 50% bukan pegawai per masa (non-kumulatif) mengacu PMK 101/PMK.010/2016 dan PMK 168/2023; PPh 21 Final Pesangon dan Manfaat Pensiun/THT/JHT mengacu Pasal 4 dan Pasal 5 PP 68/2009.</li>
+            <li>Kredit pajak luar negeri per negara mengacu Pasal 24 UU PPh dan Pasal 6 ayat 3 PMK 192/PMK.03/2018; PPh Pasal 22 PMSE/marketplace 0,5% mengacu PMK 37/2025; angsuran PPh Pasal 25 mengacu Pasal 25 UU PPh dan Pasal 234 PMK 81/2024.</li>
             <li>Penyampaian SPT dilakukan melalui Coretax DJP (PER-11/PJ/2025). Verifikasi kembali seluruh angka dengan bukti potong, catatan keuangan, dan bukti setor sebelum melaporkan SPT.</li>
           </ul>
         `,
